@@ -130,11 +130,14 @@ fidelity:
 
 review:
   status: agent-reviewed
-  reviewers: [OpenAI Codex]
+  reviewers: [OpenAI Codex, Anthropic Claude]
   notes: >-
     The independent specification uses the connected induced graph definition
     and degrees in the full graph. Sharpness from order four means every
     larger coefficient fails, even though no finite graph attains equality.
+    Claude independently reviewed the statements and proof at commit
+    83f9f242242d61904cf9b2056510404e89058819. Comparator accepted all
+    thirteen targets in its standard sandbox at that revision.
     No human peer review is claimed.
 
 alignment:

@@ -76,8 +76,8 @@ lake comparator --config comparator.json --paranoid
 
 The [finite checks](checks/) cover every labelled graph on three through seven vertices, all 135 parameter pairs through order 17 using degree bounds, and 1,785 comparisons with both moves available. The formal theorems do not rely on these searches.
 
-## Credits and scope
+## AI disclosure and scope
 
-[Volodymyr Osmuk](https://orcid.org/0009-0000-4026-2249) directed the work. OpenAI ChatGPT and Codex generated the mathematical arguments, Lean proofs, tests and exposition. Claude's review of the earlier project suggested the one-vertex pattern. No human peer review or publication priority is claimed.
+[Volodymyr Osmuk](https://orcid.org/0009-0000-4026-2249) initiated and directed this project. OpenAI ChatGPT and Codex generated the mathematical arguments, Lean proofs, computational tests and manuscript. Anthropic’s Claude suggested the one-vertex pattern while reviewing the earlier Turán project and later independently reviewed this work. The [verification record](Verification.md#standard-sandbox-review) describes the mechanical checks on all thirteen statements. The paper has not undergone human peer review. Priority remains unconfirmed.
 
 The [Turan modules](Turan/) are reused under the [MIT license](LICENSE) from [Triplet Turán, registered revision](https://github.com/volodimier/triplet-sombor-turan/tree/4e2a401f8184e5b5beb3772da118f5c361df3f7b/Turan). The prior [Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000225&version=1) covers that earlier result. See [formalization metadata](formalization.yaml) for sources and [citation details](CITATION.cff) for this repository.

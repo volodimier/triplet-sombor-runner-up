@@ -12,9 +12,23 @@ The thirteen intentional warnings in the separate `Challenge` build correspond t
 
 ## Comparator
 
-[Accepted JSON report](verification/Comparator.json) · [Default sandbox failure](verification/Default-sandbox.json) · [Configuration](comparator.json)
+### Standard sandbox review
 
-The run using Comparator's built-in sandbox resolved the dependencies, then stopped before compiling the specification. The host denied the network namespace's request for a NETLINK_ROUTE socket. The [failure report](verification/Default-sandbox.json) records that no theorem was checked in this attempt.
+On 20 December 2026, Anthropic’s Claude independently reviewed [`83f9f242`](https://github.com/volodimier/triplet-sombor-runner-up/commit/83f9f242242d61904cf9b2056510404e89058819) and ran Comparator in its standard sandbox. The JSON report records `sandboxed: true` and an overall verdict of `accepted`. All thirteen statements matched, the axiom check passed and all six kernels accepted the proofs. This includes the three additional statements for the exceptional tie, the triangle-free case and the multipartite case.
+
+To reproduce that check on a supported host, use a fresh checkout of the [reviewed revision](https://github.com/volodimier/triplet-sombor-runner-up/tree/83f9f242242d61904cf9b2056510404e89058819) and run
+
+```sh
+lake comparator --config comparator.json --paranoid --json
+```
+
+The [configuration](https://github.com/volodimier/triplet-sombor-runner-up/blob/83f9f242242d61904cf9b2056510404e89058819/comparator.json) and all Lean sources match the local run below byte for byte. The two runs used different sandbox settings. Palomar conducts its own checks on the submitted commit.
+
+### Local run with an outer sandbox
+
+[Local JSON report](verification/Comparator.json) · [Default sandbox failure](verification/Default-sandbox.json) · [Configuration](comparator.json)
+
+On the local host, the first attempt with Comparator's built-in sandbox resolved the dependencies, then stopped before compiling the specification. The host denied the network namespace's request for a NETLINK_ROUTE socket. The [failure report](verification/Default-sandbox.json) records that no theorem was checked in this attempt.
 
 For the accepted run, the project sources and all nine pinned dependency checkouts were copied to a fresh build directory. The local driver placed Comparator in an outer bubblewrap sandbox with a read-only source tree, writable `.lake`, isolated temporary directories and a seccomp filter denying socket creation. The inner sandbox was disabled inside this wrapper, which is why the report shows `sandboxed: false`. Use the default Comparator sandbox on a supported host. The local fallback does not reproduce Palomar's hosted environment or editorial review.
 
@@ -31,7 +45,7 @@ All thirteen exported solution statements matched their specifications. The axio
 
 ### Earlier ten-statement check
 
-On 20 December 2026, a separate review by Claude reported that all six checkers accepted the [earlier ten statements](https://github.com/volodimier/triplet-sombor-runner-up/tree/49f12d9aeae7fd8faae25dda61cc16fc6d793458) in a fresh checkout with Comparator's standard sandbox (`sandboxed: true`). That run predates the three new classification statements. The thirteen-statement results above use the local wrapper.
+On 20 December 2026, a separate review by Claude reported that all six checkers accepted the [earlier ten statements](https://github.com/volodimier/triplet-sombor-runner-up/tree/49f12d9aeae7fd8faae25dda61cc16fc6d793458) in a fresh checkout with Comparator's standard sandbox (`sandboxed: true`). That run predates the three new classification statements.
 
 ## Source and finite checks
 
