@@ -9,6 +9,11 @@ every public theorem in the proof and its supporting modules. -/
 #print TripletTuran.index
 #print SimpleGraph.turanGraph
 #print SimpleGraph.CliqueFree
+#print RunnerUp.selected
+#print RunnerUp.recolor
+#print TSO.multi
+#print TSO.part
+#print TSO.Balanced
 
 #check RunnerUp.uniform_gap
 #check RunnerUp.strict_gap
@@ -20,6 +25,9 @@ every public theorem in the proof and its supporting modules. -/
 #check RunnerUp.larger_four_fails
 #check RunnerUp.unrestricted
 #check RunnerUp.unrestricted_attained
+#check RunnerUp.three_two
+#check RunnerUp.triangle_free_runner_up
+#check RunnerUp.multipartite_runner_up
 
 -- Choice.lean
 #print axioms RunnerUp.Choice.coarse_positive
@@ -197,3 +205,143 @@ every public theorem in the proof and its supporting modules. -/
 -- Solution.lean
 #print axioms RunnerUp.strict_gap
 #print axioms RunnerUp.uniform_gap
+
+-- RunnerUp/BipCounts.lean
+#print axioms RunnerUp.bip_choose_two
+#print axioms RunnerUp.m_le_paths
+#print axioms RunnerUp.bip_m_le_edges
+
+-- RunnerUp/BipDev.lean
+#print axioms RunnerUp.bip_parts
+#print axioms RunnerUp.bip_m
+#print axioms RunnerUp.bip_dev
+
+-- RunnerUp/BipMargins.lean
+#print axioms RunnerUp.bip_caps
+#print axioms RunnerUp.bip_ordered
+#print axioms RunnerUp.bip_second_count
+#print axioms RunnerUp.bip_Q_diff
+#print axioms RunnerUp.bip_unit_margin
+#print axioms RunnerUp.bip_delete_margin
+#print axioms RunnerUp.bip_clip_margin
+
+-- RunnerUp/BipMissing.lean
+#print axioms RunnerUp.bip_m_missing
+#print axioms RunnerUp.bip_Q_missing
+
+-- RunnerUp/BipStrict.lean
+#print axioms RunnerUp.bip_far
+#print axioms RunnerUp.bip_many
+#print axioms RunnerUp.bip_five
+
+-- RunnerUp/Bipartite.lean
+#print axioms RunnerUp.bip_proper
+#print axioms RunnerUp.characterize
+#print axioms RunnerUp.triangle_free_bound
+#print axioms RunnerUp.triangle_free_runner_up
+
+-- RunnerUp/Classification.lean
+#print axioms RunnerUp.reduces_to_pair
+#print axioms RunnerUp.multipartite_bound
+#print axioms RunnerUp.multipartite_runner_up
+
+-- RunnerUp/Clipping.lean
+#print axioms RunnerUp.degree_concentration
+#print axioms RunnerUp.incidence_loss
+#print axioms RunnerUp.clipped_loss
+
+-- RunnerUp/Compare.lean
+#print axioms RunnerUp.choice_compare
+
+-- RunnerUp/Cycle.lean
+#print axioms RunnerUp.cycle_strict
+
+-- RunnerUp/Dense.lean
+#print axioms RunnerUp.dense_compare
+
+-- RunnerUp/Edge.lean
+#print axioms RunnerUp.edge_alternative
+
+-- RunnerUp/EdgeDegrees.lean
+#print axioms RunnerUp.degree_square_move
+#print axioms RunnerUp.degree_square_bound
+#print axioms RunnerUp.degree_square_delete
+
+-- RunnerUp/EdgeMargin.lean
+#print axioms RunnerUp.edge_margin
+
+-- RunnerUp/EdgePair.lean
+#print axioms RunnerUp.edge_pair
+
+-- RunnerUp/Expansion.lean
+#print axioms RunnerUp.allScore_expansion
+
+-- RunnerUp/Far.lean
+#print axioms RunnerUp.far_pair
+
+-- RunnerUp/LastPair.lean
+#print axioms RunnerUp.pair_degrees
+#print axioms RunnerUp.last_pair
+
+-- RunnerUp/Moments.lean
+#print axioms RunnerUp.sum_powerset_step
+#print axioms RunnerUp.pair_first
+#print axioms RunnerUp.pair_second
+#print axioms RunnerUp.triple_first
+#print axioms RunnerUp.triple_second
+#print axioms RunnerUp.pair_third
+#print axioms RunnerUp.triple_third
+#print axioms RunnerUp.triple_cross
+
+-- RunnerUp/MoveIso.lean
+#print axioms RunnerUp.part_perm
+#print axioms RunnerUp.multi_iso_of_perm
+#print axioms RunnerUp.move_iso
+#print axioms RunnerUp.two_sizes
+
+-- RunnerUp/Offsets.lean
+#print axioms RunnerUp.repeated_size
+#print axioms RunnerUp.offsets_small
+#print axioms RunnerUp.offsets_large
+
+-- RunnerUp/Omitted.lean
+#print axioms RunnerUp.omitted_multi
+#print axioms RunnerUp.omitted_move
+
+-- RunnerUp/OmittedCycle.lean
+#print axioms RunnerUp.omitted_cycle_bound
+#print axioms RunnerUp.omitted_cycle
+
+-- RunnerUp/OmittedEdge.lean
+#print axioms RunnerUp.deleted_degrees
+#print axioms RunnerUp.triple_mean_le
+#print axioms RunnerUp.omitted_edge
+
+-- RunnerUp/Rigid.lean
+#print axioms RunnerUp.dominate_rigid
+#print axioms RunnerUp.dominate_near
+
+-- RunnerUp/RigidTwo.lean
+#print axioms RunnerUp.dominate_two_rigid
+
+-- RunnerUp/Selected.lean
+#print axioms RunnerUp.selected_best
+
+-- RunnerUp/Singleton.lean
+#print axioms RunnerUp.singleton_delete
+
+-- RunnerUp/Spread.lean
+#print axioms RunnerUp.spread_compare
+#print axioms RunnerUp.spread_bound
+
+-- RunnerUp/Strict.lean
+#print axioms RunnerUp.strict_compare
+#print axioms RunnerUp.dominated_moments
+#print axioms RunnerUp.rigid_edges
+#print axioms RunnerUp.degree_units
+
+-- RunnerUp/TwoMissing.lean
+#print axioms RunnerUp.two_missing
+
+-- RunnerUp/Variance.lean
+#print axioms RunnerUp.variance_bound

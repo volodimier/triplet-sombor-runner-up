@@ -11,7 +11,10 @@
     "RunnerUp.three_three",
     "RunnerUp.larger_four_fails",
     "RunnerUp.unrestricted",
-    "RunnerUp.unrestricted_attained"
+    "RunnerUp.unrestricted_attained",
+    "RunnerUp.three_two",
+    "RunnerUp.triangle_free_runner_up",
+    "RunnerUp.multipartite_runner_up"
   ],
   "definition_names": [],
   "permitted_axioms": [

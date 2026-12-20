@@ -1,15 +1,16 @@
 module
 
+public import RunnerUp.Classification
 public import RunnerUp.Gap
 public import RunnerUp.Three
 public import RunnerUp.Witness
 public import RunnerUp.Unrestricted
 
 /-!
-# Sharp uniform triplet Sombor gaps
+# Triplet Sombor runners-up and sharp uniform gaps
 
-These results compare the Turán graph with every nonisomorphic competitor.
-No classification of runners-up or finite search is assumed.
+The classification is exported by the imported modules. The direct bounds
+below are proved independently of it. Neither proof assumes a finite search.
 -/
 
 @[expose] public section

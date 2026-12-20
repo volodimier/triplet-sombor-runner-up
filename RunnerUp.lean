@@ -1,6 +1,7 @@
 module
 
--- The gap proof and the additional work on the runner-up question.
+-- The direct gap proof, the exact classification and their supporting results.
+public import RunnerUp.Classification
 public import RunnerUp.Gap
 public import RunnerUp.Three
 public import RunnerUp.Witness
