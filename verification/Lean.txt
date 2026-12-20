@@ -1,0 +1,405 @@
+Checked 37 proof modules, 105 public results and 10 targets.
+$ lean --version
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake build
+✔ [3406/3481] Built Sharp (5.9s)
+✔ [3408/3481] Built Deficit (6.1s)
+✔ [3409/3481] Built Choice (9.0s)
+✔ [3412/3481] Built Turan.Basic (3.7s)
+✔ [3414/3481] Built Turan.Domination (3.6s)
+✔ [3415/3481] Built RunnerUp.Limit (4.2s)
+✔ [3416/3481] Built Turan.Counts (3.8s)
+✔ [3417/3481] Built RunnerUp.Scalar (11s)
+✔ [3418/3481] Built Turan.Deficit (5.5s)
+✔ [3419/3481] Built Turan.Model (4.0s)
+✔ [3420/3481] Built Turan.Index (3.3s)
+✔ [3428/3481] Built RunnerUp.Unit (6.3s)
+✔ [3429/3481] Built Turan.Transfer (7.7s)
+✔ [3430/3481] Built RunnerUp.Parts (3.6s)
+✔ [3431/3481] Built RunnerUp.Move (3.0s)
+✔ [3432/3481] Built RunnerUp.Radius (4.7s)
+✔ [3433/3481] Built RunnerUp.Feasible (3.0s)
+✔ [3439/3481] Built RunnerUp.Three (3.1s)
+✔ [3442/3481] Built RunnerUp.Even (5.4s)
+✔ [3443/3481] Built RunnerUp.Midpoint (5.9s)
+✔ [3446/3481] Built Turan.Balance (5.2s)
+✔ [3447/3481] Built RunnerUp.Last (4.9s)
+✔ [3448/3481] Built RunnerUp.Repeated (3.4s)
+✔ [3449/3481] Built RunnerUp.Mixed (3.6s)
+✔ [3454/3481] Built RunnerUp.Odd (2.7s)
+✔ [3456/3481] Built RunnerUp.EvenGap (2.4s)
+✔ [3457/3481] Built RunnerUp.Deletion (1.4s)
+✔ [3460/3481] Built RunnerUp.EvenResidual (5.1s)
+✔ [3461/3481] Built RunnerUp.Penultimate (3.4s)
+✔ [3462/3481] Built RunnerUp.Witness (2.4s)
+✔ [3466/3481] Built RunnerUp.Candidate (1.7s)
+✔ [3468/3481] Built RunnerUp.Canonical (1.7s)
+✔ [3470/3481] Built RunnerUp.BalancedLoss (2.9s)
+✔ [3472/3481] Built RunnerUp.Gap (2.8s)
+✔ [3474/3481] Built RunnerUp.Unrestricted (1.6s)
+✔ [3476/3481] Built RunnerUp (832ms)
+✔ [3479/3481] Built Solution (1.9s)
+Build completed successfully (3481 jobs).
+$ lake build Challenge
+⚠ [3387/3389] Built Challenge (1.2s)
+warning: Challenge.lean:41:8: declaration uses `sorry`
+warning: Challenge.lean:50:8: declaration uses `sorry`
+warning: Challenge.lean:57:8: declaration uses `sorry`
+warning: Challenge.lean:63:8: declaration uses `sorry`
+warning: Challenge.lean:68:8: declaration uses `sorry`
+warning: Challenge.lean:73:8: declaration uses `sorry`
+warning: Challenge.lean:79:8: declaration uses `sorry`
+warning: Challenge.lean:83:8: declaration uses `sorry`
+warning: Challenge.lean:89:8: declaration uses `sorry`
+warning: Challenge.lean:95:8: declaration uses `sorry`
+Build completed successfully (3389 jobs).
+$ lake env lean -DwarningAsError=true Audit.lean
+def TripletTuran.index : {V : Type} → [Fintype V] → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] G =>
+  ∑ s ∈ Finset.powersetCard 3 Finset.univ with (SimpleGraph.induce (↑s) G).Connected, √(∑ x ∈ s, ↑(G.degree x) ^ 2)
+def SimpleGraph.turanGraph : (n : ℕ) → ℕ → SimpleGraph (Fin n) :=
+fun n r => { Adj := fun v w => ↑v % r ≠ ↑w % r, symm := ⋯, loopless := ⋯ }
+def SimpleGraph.CliqueFree.{u_1} : {α : Type u_1} → SimpleGraph α → ℕ → Prop :=
+fun {α} G n => ∀ (t : Finset α), ¬G.IsNClique n t
+RunnerUp.uniform_gap {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℕ) (hn : 3 ≤ Fintype.card V) (hr : 2 ≤ r)
+  (hrn : r ≤ Fintype.card V) (hf : G.CliqueFree (r + 1))
+  (hne : ¬Nonempty (G ≃g SimpleGraph.turanGraph (Fintype.card V) r)) :
+  have n := Fintype.card V;
+  have a := (2 * √3 - √6) / 3 * ↑n * (↑n - 2);
+  have L := TripletTuran.index (SimpleGraph.turanGraph n r) - TripletTuran.index G;
+  a ≤ L ∧ (a = L ↔ n = 3 ∧ r = 3 ∧ Nonempty (G ≃g SimpleGraph.turanGraph 3 2))
+RunnerUp.strict_gap {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℕ) (hn : 4 ≤ Fintype.card V) (hr : 2 ≤ r)
+  (hrn : r ≤ Fintype.card V) (hf : G.CliqueFree (r + 1))
+  (hne : ¬Nonempty (G ≃g SimpleGraph.turanGraph (Fintype.card V) r)) :
+  2 * √3 / 9 * ↑(Fintype.card V) * (↑(Fintype.card V) - 2) <
+    TripletTuran.index (SimpleGraph.turanGraph (Fintype.card V) r) - TripletTuran.index G
+RunnerUp.larger_gap_fails (c : ℝ) (hc : (2 * √3 - √6) / 3 < c) :
+  ∃ n r G,
+    3 ≤ n ∧
+      2 ≤ r ∧
+        r ≤ n ∧
+          G.CliqueFree (r + 1) ∧
+            ¬Nonempty (G ≃g SimpleGraph.turanGraph n r) ∧
+              TripletTuran.index (SimpleGraph.turanGraph n r) - TripletTuran.index G < c * ↑n * (↑n - 2)
+RunnerUp.three_three_attained :
+  (SimpleGraph.turanGraph 3 2).CliqueFree 4 ∧
+    ¬Nonempty (SimpleGraph.turanGraph 3 2 ≃g SimpleGraph.turanGraph 3 3) ∧
+      TripletTuran.index (SimpleGraph.turanGraph 3 3) - TripletTuran.index (SimpleGraph.turanGraph 3 2) = 2 * √3 - √6
+RunnerUp.three_two_score (G : SimpleGraph (Fin 3)) (hf : G.CliqueFree 3)
+  (hne : ¬Nonempty (G ≃g SimpleGraph.turanGraph 3 2)) :
+  TripletTuran.index G = 0 ∧ TripletTuran.index (SimpleGraph.turanGraph 3 2) - TripletTuran.index G = √6
+RunnerUp.three_two_tie :
+  ∃ G H,
+    G.CliqueFree 3 ∧
+      H.CliqueFree 3 ∧
+        ¬Nonempty (G ≃g SimpleGraph.turanGraph 3 2) ∧
+          ¬Nonempty (H ≃g SimpleGraph.turanGraph 3 2) ∧
+            TripletTuran.index G = 0 ∧ TripletTuran.index H = 0 ∧ ¬Nonempty (G ≃g H)
+RunnerUp.three_three (G : SimpleGraph (Fin 3)) (hne : ¬Nonempty (G ≃g SimpleGraph.turanGraph 3 3)) :
+  TripletTuran.index G ≤ √6 ∧ (TripletTuran.index G = √6 ↔ Nonempty (G ≃g SimpleGraph.turanGraph 3 2))
+RunnerUp.larger_four_fails (C : ℝ) (hC : 2 * √3 / 9 < C) :
+  ∃ n G,
+    4 ≤ n ∧
+      G.CliqueFree 3 ∧
+        ¬Nonempty (G ≃g SimpleGraph.turanGraph n 2) ∧
+          TripletTuran.index (SimpleGraph.turanGraph n 2) - TripletTuran.index G < C * ↑n * (↑n - 2)
+RunnerUp.unrestricted {n : ℕ} (hn : 4 ≤ n) (G : SimpleGraph (Fin n))
+  (hne : ¬Nonempty (G ≃g SimpleGraph.turanGraph n n)) :
+  TripletTuran.index G ≤ TripletTuran.index (SimpleGraph.turanGraph n (n - 1)) ∧
+    (TripletTuran.index G = TripletTuran.index (SimpleGraph.turanGraph n (n - 1)) ↔
+      Nonempty (G ≃g SimpleGraph.turanGraph n (n - 1)))
+RunnerUp.unrestricted_attained {n : ℕ} (hn : 4 ≤ n) :
+  (SimpleGraph.turanGraph n (n - 1)).CliqueFree (n + 1) ∧
+    ¬Nonempty (SimpleGraph.turanGraph n (n - 1) ≃g SimpleGraph.turanGraph n n)
+'RunnerUp.Choice.coarse_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.small_of_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.case_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.case_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.case_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.case_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.case_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.case_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Choice.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.clip_small_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.clip_large_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.bip_even_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.bip_odd_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.bip_even_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.bip_odd_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.bip_even_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Deficit.bip_odd_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Sharp.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Sharp.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Sharp.bipartite_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Sharp.bipartite_even_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Sharp.bipartite_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.balanced_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.mem_connectedTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.counts_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.counts_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.cap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.cap_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.mem_connectedTriples_iff_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripletTuran.index_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.sum_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.sum_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.degrees_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.turan_colors' depends on axioms: [propext, Quot.sound]
+'TSO.colors_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.multi_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TSO.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.balanced_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.selected_competes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.balanced_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.exists_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.balanced_edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.other_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_weight_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.multi_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.color_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.odd_color_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.unbalanced_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.step_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_upper_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.even_upper_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.midpoint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.dev_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.dev_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.dev_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.gap_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.mixed_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.recolor_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.move_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.move_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.move_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.move_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.odd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.color_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.selected_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.lift_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.residual_le_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.equal_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Scalar.moment_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Scalar.input_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Scalar.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Scalar.remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.Scalar.weight_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.path_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.triangle_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.three_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.three_two_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.three_two_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.three_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.three_three_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.larger_gap_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.charge_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.two_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.double_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.unrestricted_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.larger_four_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RunnerUp.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 105 public results.
+$ python3 -B checks/search.py
+PASS. All 135 pairs through n=17, including the tie at (3,2).
+$ python3 -B checks/moves.py
+PASS. Compared 1785 pairs of moves, small wins 1706, large wins 79.
+$ g++ -std=c++17 -O3 -Wall -Wextra -Werror checks/verify.cpp -o <temporary-directory>/exhaustive
+$ <temporary-directory>/exhaustive
+PASS. 2131016 labelled graphs tested.
+$ lake env lean -DwarningAsError=true --run Replay.lean
+Module Turan.Basic
+Module Turan.Index
+Module Sharp
+Module RunnerUp.Midpoint
+Module RunnerUp.Unit
+Module Turan.Transfer
+Module Turan.Balance
+Module Turan.Model
+Module RunnerUp.Deletion
+Module Turan.Counts
+Module RunnerUp.BalancedLoss
+Module RunnerUp.Feasible
+Module RunnerUp.Canonical
+Module RunnerUp.Even
+Module Turan.Deficit
+Module RunnerUp.EvenResidual
+Module RunnerUp.Move
+Module RunnerUp.Last
+Module RunnerUp.Penultimate
+Module RunnerUp.Radius
+Module RunnerUp.Repeated
+Module RunnerUp.Mixed
+Module Turan.Domination
+Module RunnerUp.Gap
+Module RunnerUp.Three
+Module RunnerUp.Limit
+Module RunnerUp.EvenGap
+Module RunnerUp.Witness
+Module RunnerUp.Unrestricted
+Module Solution
+Module RunnerUp.Parts
+Module RunnerUp.Candidate
+Module RunnerUp.Odd
+Module RunnerUp.Scalar
+Module Choice
+Module Deficit
+Module RunnerUp
+Project modules: 37. Distinct declarations: 509.
+Replaying declarations in a fresh dependency environment...
+  OK  RunnerUp.three_two
+  OK  RunnerUp.residual_le_transfer
+  OK  RunnerUp.gap_four
+  OK  RunnerUp.Deficit.clip_small_pair
+  OK  RunnerUp.balanced_edge_count
+  OK  RunnerUp.gap_of_margin
+  OK  TSO.Q.congr_simp
+  OK  TSO.counts_multi
+  OK  RunnerUp.dev_nonneg
+  OK  TSO.capQ.congr_simp
+  OK  RunnerUp.Scalar.moment_identities
+  OK  RunnerUp.Sharp.bipartite_even
+  OK  TSO.connectedTriples.eq_1
+  OK  RunnerUp.Choice.coarse.eq_1
+  OK  RunnerUp.move_sum
+  OK  TSO.colors_balanced
+  OK  RunnerUp.Choice.case_53
+  OK  RunnerUp.Sharp.M.eq_1
+  OK  RunnerUp.Deficit.clip_large_pair
+  OK  RunnerUp.Choice.A.eq_1
+  OK  RunnerUp.equal_margin
+  OK  TSO.tripleWeight.congr_simp
+  OK  RunnerUp.uniform_gap
+  OK  TSO.tripleWeight.eq_1
+  OK  RunnerUp.Choice.case_63
+  OK  RunnerUp.Sharp.repeated
+  OK  RunnerUp.multi_free
+  OK  RunnerUp.lift_margin
+  OK  RunnerUp.even_count
+  OK  TSO.capM.congr_simp
+  OK  TSO.termQ.eq_1
+  OK  TSO.termM.eq_1
+  OK  RunnerUp.dev_bound
+  OK  RunnerUp.Choice.case_52
+  OK  TSO.capQ.eq_1
+  OK  RunnerUp.Sharp.bipartite_odd
+  OK  RunnerUp.Deficit.bip_even_deletion
+  OK  RunnerUp.Scalar.input_bounds
+  OK  RunnerUp.Scalar.mean.eq_1
+  OK  RunnerUp.dev.congr_simp
+  OK  RunnerUp.Choice.V.eq_1
+  OK  RunnerUp.selected_competes
+  OK  RunnerUp.Choice.case_64
+  OK  RunnerUp.even_weight_sq
+  OK  TripletTuran.index_eq
+  OK  RunnerUp.three_two_tie
+  OK  RunnerUp.even_gap
+  OK  RunnerUp.recolor.eq_1
+  OK  TSO.sum_part
+  OK  RunnerUp.dev.eq_1
+  OK  TSO.degrees_balanced
+  OK  TSO.cap_deficit
+  OK  RunnerUp.larger_four_fails
+  OK  RunnerUp.move_edges
+  OK  RunnerUp.unbalanced_gap
+  OK  RunnerUp.even_below
+  OK  TSO.turan_colors
+  OK  RunnerUp.two_singles
+  OK  RunnerUp.Choice.coarse_positive
+  OK  RunnerUp.Choice.P.eq_1
+  OK  RunnerUp.Sharp.singleton
+  OK  RunnerUp.Scalar.weight_expansion
+  OK  TSO.dominate
+  OK  RunnerUp.even_count_pair
+  OK  RunnerUp.Scalar.expansion
+  OK  TSO.mem_connectedTriples
+  OK  TSO.Q.eq_1
+  OK  RunnerUp.even_residual
+  OK  TSO.m.congr_simp
+  OK  RunnerUp.Deficit.bip_odd_deletion
+  OK  TSO.sum_multi
+  OK  RunnerUp.Sharp.bipartite_even_scaled
+  OK  RunnerUp.color_pair
+  OK  RunnerUp.color_part
+  OK  TSO.part.eq_1
+  OK  RunnerUp.Deficit.bip_odd_units
+  OK  TSO.balance
+  OK  RunnerUp.Choice.case_42
+  OK  TSO.m.eq_1
+  OK  RunnerUp.dev_regular
+  OK  TSO.connectedTriples.congr_simp
+  OK  TripletTuran.index_iso
+  OK  RunnerUp.even_upper_estimate
+  OK  RunnerUp.double_high
+  OK  TSO.multi_degree_lower
+  OK  RunnerUp.Choice.case_62
+  OK  TSO.multi_degree_sum
+  OK  RunnerUp.Deficit.bip_even_units
+  OK  RunnerUp.penultimate
+  OK  TripletTuran.mem_connectedTriples_iff_induce
+  OK  RunnerUp.Choice.H.eq_1
+  OK  TSO.multi_degree
+  OK  TSO.counts_le
+  OK  RunnerUp.Scalar.remainder_bounds
+  OK  RunnerUp.step_gain
+  OK  TSO.multi_caps
+  OK  RunnerUp.last_step
+  OK  RunnerUp.odd_gap
+  OK  RunnerUp.Deficit.bip_odd_clip
+  OK  RunnerUp.three_three
+  OK  RunnerUp.three_three_attained
+  OK  TSO.transfer
+  OK  RunnerUp.balanced_loss
+  OK  RunnerUp.move_m
+  OK  RunnerUp.selected_parts
+  OK  RunnerUp.charge_mono
+  OK  RunnerUp.Choice.smallMargin.eq_1
+  OK  TSO.tso.eq_1
+  OK  TSO.f.eq_1
+  OK  TSO.colors.congr_simp
+  OK  RunnerUp.even_upper_exists
+  OK  RunnerUp.unrestricted_attained
+  OK  RunnerUp.strict_gap
+  OK  RunnerUp.Choice.largeMargin.eq_1
+  OK  RunnerUp.odd_color_pair
+  OK  RunnerUp.three_two_score
+  OK  RunnerUp.recolor_parts
+  OK  RunnerUp.even_variance
+  OK  RunnerUp.Choice.choice
+  OK  TSO.cap_mono
+  OK  RunnerUp.move_Q
+  OK  RunnerUp.Deficit.bip_even_clip
+  OK  RunnerUp.other_loss
+  OK  RunnerUp.midpoint_identity
+  OK  RunnerUp.path_index
+  OK  RunnerUp.larger_gap_fails
+  OK  RunnerUp.unrestricted
+  OK  RunnerUp.exists_loss
+  OK  TSO.multi.eq_1
+  OK  RunnerUp.Scalar.variance.eq_1
+  OK  RunnerUp.Choice.small_of_seven
+  OK  TSO.balanced_sums
+  OK  RunnerUp.triangle_index
+  OK  RunnerUp.mixed_margin
+  OK  RunnerUp.balanced_index
+  OK  TSO.colors.eq_1
+  OK  RunnerUp.center
+Kernel replay passed.
+All local checks passed. Run Comparator separately.

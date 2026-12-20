@@ -1,0 +1,173 @@
+# Structured identities follow Palomar's ORCID format.
+version: v0.4
+
+project:
+  name: Sharp uniform gaps for the triplet Sombor index
+  description: >-
+    Let T be the balanced complete r-partite graph on n vertices, where
+    3 ≤ n and 2 ≤ r ≤ n. Consider all simple graphs G of order n without a
+    clique of size r+1, including disconnected graphs, excluding copies of T.
+    For each connected induced triple sum the squares of its degrees in G
+    and take the square root. Sum these terms once per unordered triple.
+    The loss relative to T is at least (2√3−√6)n(n−2)/3. Equality holds
+    exactly when n = r = 3 and G is a path. For n ≥ 4 the loss is strictly
+    greater than 2√3 n(n−2)/9. Both coefficients are optimal. The formalization
+    also determines second place at order three and when r = n.
+  authors:
+    - name: Volodymyr Osmuk
+      github: volodimier
+      orcid: "0009-0000-4026-2249"
+  responsible_maintainers:
+    - name: Volodymyr Osmuk
+      github: volodimier
+      orcid: "0009-0000-4026-2249"
+  license: MIT
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35, 05C07, 05C09]
+
+sources:
+  - title: A direct proof of the sharp triplet Sombor gap
+    authors:
+      - name: Volodymyr Osmuk
+        github: volodimier
+        orcid: "0009-0000-4026-2249"
+    type: original-proof
+    relationship: other
+    location: "paper/Direct-gap.md and Theorem 2 of paper/Runner-up.pdf"
+    note: >-
+      The AI-assisted direct argument proves sharp uniform coefficients
+      without resolving the general runner-up classification in Lean.
+      No publication priority is claimed.
+  - title: A quantitative Turán theorem for the triplet Sombor index
+    authors: [Volodymyr Osmuk]
+    id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000225&version=1
+    type: other
+    relationship: background
+    location: Version 1, TripletTuran.gap_bound and TripletTuran.maximum
+    note: The earlier lower bound used the coefficient √3/48.
+  - title: Triplet Sombor Index of Graphs
+    authors: [Mina Abdulkareem Sultan, Farzad Shaveisi, Behrouz Edalatzadeh]
+    id: https://doi.org/10.46793/match.97-3.18026
+    type: paper
+    location: Definition 1
+    relationship: background
+    note: Every connected three-element set contributes once.
+  - title: Turán Pál gráf tételéről
+    authors: [Pál Erdős]
+    id: https://www.renyi.hu/~p_erdos/1971-27.pdf
+    type: paper
+    location: "Mat. Lapok 21 (1970), 249–251, degree domination theorem"
+    relationship: background
+    note: The construction by induction supplies the complete multipartite comparison graph.
+
+related_formalizations:
+  - id: https://github.com/volodimier/triplet-sombor-turan/tree/4e2a401f8184e5b5beb3772da118f5c361df3f7b
+    relationship: builds-on
+    note: >-
+      The MIT-licensed Turan modules provide the index, degree domination,
+      counts, class sizes and balancing estimates. This project proves the
+      new inequalities and optimality statements.
+  - id: https://github.com/volodimier/triplet-sombor-proof
+    relationship: builds-on
+    note: The original triplet project supplied the index and relabelling arguments.
+
+status:
+  scope: >-
+    Ten selected statements have complete proofs. The count excludes
+    the ten intentional specification placeholders in Challenge. The
+    solution depends on Mathlib and the checked project modules.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [ChatGPT, OpenAI Codex]
+      framework: OpenAI ChatGPT and Codex
+      tool_setup: >-
+        Lean 4.37.0, Mathlib, Lake, kernel replay, Comparator, C++,
+        Python and symbolic arithmetic. The finite tests are supplementary.
+      prompting_notes: >-
+        The project grew out of the question of which graph finishes
+        second and how close it can come to the winner.
+  notes: >-
+    Volodymyr Osmuk directed the project. AI generated the mathematics,
+    exposition, Lean proofs and tests. Claude's earlier review suggested
+    the one-vertex transfer pattern.
+
+fidelity:
+  divergences: >-
+    The two lower bounds apply to arbitrary finite vertex types. The
+    counterexamples and exact small-order and unrestricted cases use
+    labelled graphs on Fin n. The general formula for second place in
+    Theorem 1 of the working paper is outside this formalization.
+    Theorem 2 has a direct Lean proof independent of Theorem 1.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    The independent specification uses the connected induced graph definition
+    and degrees in the full graph. Sharpness from order four means every
+    larger coefficient fails, even though no finite graph attains equality.
+    No human peer review is claimed.
+
+alignment:
+  namespace: RunnerUp
+  statements:
+    - source: "Theorem 2, all orders"
+      lean: RunnerUp.uniform_gap
+      module: Solution
+      status: proved
+      note: The sharp lower bound includes the exact equality condition.
+    - source: "Theorem 2, n ≥ 4"
+      lean: RunnerUp.strict_gap
+      module: Solution
+      status: proved
+      note: The stronger lower bound is strict for every finite graph.
+    - source: "Theorem 2, sharpness from order three"
+      lean: RunnerUp.larger_gap_fails
+      module: RunnerUp.Three
+      status: proved
+      note: Every larger coefficient fails for a path against a triangle.
+    - source: "Section 9, the three-vertex example"
+      lean: RunnerUp.three_three_attained
+      module: RunnerUp.Three
+      status: proved
+      note: The path is admissible and its loss is exactly 2√3−√6.
+    - source: "Section 6, order three"
+      lean: RunnerUp.three_two_score
+      module: RunnerUp.Three
+      status: proved
+      note: Every triangle-free nonwinner scores zero and loses √6.
+    - source: "Theorem 1, the exceptional tie"
+      lean: RunnerUp.three_two_tie
+      module: RunnerUp.Three
+      status: proved
+      note: Two nonisomorphic triangle-free nonwinners have score zero.
+    - source: "Theorem 1, n = r = 3"
+      lean: RunnerUp.three_three
+      module: RunnerUp.Three
+      status: proved
+      note: The path alone scores √6 among nonwinners, up to isomorphism.
+    - source: "Theorem 2, sharpness from order four"
+      lean: RunnerUp.larger_four_fails
+      module: RunnerUp.Witness
+      status: proved
+      note: Every larger coefficient fails for an actual triangle-free graph.
+    - source: "Theorem 1, r = n ≥ 4"
+      lean: RunnerUp.unrestricted
+      module: RunnerUp.Unrestricted
+      status: proved
+      note: The balanced graph on n−1 parts is uniquely second up to isomorphism.
+    - source: "Theorem 1, r = n ≥ 4"
+      lean: RunnerUp.unrestricted_attained
+      module: RunnerUp.Unrestricted
+      status: proved
+      note: The second-place graph satisfies the clique restriction and differs from the winner.

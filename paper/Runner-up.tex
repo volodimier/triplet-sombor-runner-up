@@ -1,0 +1,416 @@
+% Compile twice with pdflatex, no shell escape.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz,hyperref}
+\definecolor{ink}{HTML}{182F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{A53C1D}
+\definecolor{muted}{HTML}{466177}
+\definecolor{linecol}{HTML}{ABC8C7}
+\definecolor{pale}{HTML}{EFF7F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Second place for the triplet Sombor index},pdfauthor={Volodymyr Osmuk (project lead) with AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\captext}[1]{{\sffamily\bfseries\fontsize{9}{11}\selectfont #1}}
+\fancyhead[L]{\color{sea}\captext{EXTREMAL GRAPH THEORY\enspace / \enspace PROJECT 05}}
+\fancyhead[R]{\color{muted}\captext{TRIPLET SOMBOR INDEX}}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize Working proof\enspace / \enspace 20 December 2026\enspace / \enspace For review}
+\fancyfoot[R]{\color{sea}\captext{\thepage}}
+\renewcommand{\headrule}{\color{linecol}\hrule width\headwidth height0.55pt}
+\renewcommand{\footrule}{\color{linecol}\hrule width\headwidth height0.55pt\vskip5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\newcommand{\layout}{\fontsize{11.35}{14.85}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\head}[2]{\newpage\layout\pdfbookmark[1]{#2}{pg#1}%
+{\sffamily\bfseries\fontsize{20}{24}\selectfont\color{sea}#1\hspace{10pt}\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sh}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}%
+\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2pt\relax}\layout #1\end{minipage}}\par\endgroup}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\cn}[2]{\binom{#1}{#2}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\elloss}{\mathcal L}
+\newcommand{\rev}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\T}{T_r(n)}
+\begin{document}
+\color{ink}\raggedbottom\layout
+\pdfbookmark[1]{Statement and example}{p1}
+{\sffamily\bfseries\fontsize{26}{29.5}\selectfont
+Second place for the\\triplet Sombor index\par}
+{\sffamily\small\color{muted}
+\href{https://github.com/volodimier}{\textbf{Volodymyr Osmuk}} (project lead)
+\enspace$\cdot$\enspace\href{https://orcid.org/0009-0000-4026-2249}{ORCID 0009-0000-4026-2249}
+\enspace$\cdot$\enspace AI-assisted research draft\par}
+\lead{Question.}Forbid a clique of size $r+1$ on $n$ vertices. The balanced Tur\'an graph $T$ uniquely wins up to isomorphism~[2]. Which other graph has the highest score? We give a rule for every $n\ge3$ and $2\le r\le n$, including all ties, and derive two sharp uniform gap constants.
+
+For a finite simple graph $G$, sum over unordered triples $A$ that induce a connected graph. Use degrees in the full graph. The graph itself may be disconnected.
+\[
+ F(G)=\sum_{A\in\cl(G)}\sqrt{\sum_{v\in A}d_G(v)^2},
+ \qquad \Delta_{n,r}=F(T)-\max_{G\not\cong T}F(G).
+\]
+Here and throughout the maximum is over admissible graphs. Write $n=rq+t$ with $0\le t<r$. The parts of $T=\T$ have sizes $q$ ($r-t$ times) and $q+1$ ($t$ times).
+
+\panel{\lead{Theorem 1.}Except at $(n,r)=(3,2)$, the runner-up is a complete multipartite graph, unique up to isomorphism. At $(3,2)$ the empty graph and the graph with one edge tie at zero.
+\par\textbf{Two parts.} For $n\ge4$ use the sizes $q-1,q+t+1$.
+\par\textbf{Three or more parts.} Change two equal sizes $p,p$ to $p-1,p+1$ and omit any zero part. Call this graph $B_p$. If only one size repeats, use it. If both repeat, use $p=q$ except in the following cases, where $p=q+1$ wins.
+\[
+ (r=4,\ q\ge2),\qquad (r=5,\ q\ge3),\qquad (r=6,\ q\ge t+4).
+\]
+All edges between different parts are present and there are no edges inside a part.}
+
+\sh{Six vertices, no four-clique}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\small}]
+\foreach \x/\title/\score in {-3.95/Winner/138.5641,3.95/Runner-up/123.8436}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \j in {-1,0,1}{\draw[rounded corners=4pt,linecol,fill=pale] (1.45*\j-.6,-.49) rectangle (1.45*\j+.6,.49);}
+\node[ink] at (0,-.87) {\title\enspace$\cdot$\enspace\score};
+\end{scope}}
+\foreach \x in {-5.4,-3.95,-2.5,3.95}{\foreach \y in {-.19,.19}{\fill[sea] (\x,\y) circle (.106);}}
+\fill[sea] (2.5,0) circle (.106);
+\fill[sea] (5.17,-.18) circle (.106);\fill[sea] (5.63,-.18) circle (.106);
+\fill[rust] (5.4,.21) circle (.117);
+\draw[->,rust,thick] (-1.01,0)--(1.01,0);
+\node[rust,above] at (0,.05) {Move one};
+\end{tikzpicture}
+\end{center}
+Each box is a part. Moving a vertex changes $(2,2,2)$ to $(1,2,3)$. The scores differ by about $14.7204$. Section~10 gives the exact difference in radicals.
+
+\sh{How close can second place come?}
+The gap always exceeds $2\sqrt3\, n(n-2)/9$ for $n\ge4$. The coefficient is best possible. The family with two equal parts comes arbitrarily close after dividing by $n(n-2)$. If we include three vertices, the triangle and the two-edge path set a different sharp coefficient (Section~9).
+
+\vfill
+{\small\color{muted}\rev{Verification status.} Lean 4 verifies the sharp bounds in Theorem~2 independently of Theorem~1. It also checks the runner-up at order three and when $r=n$. The full classification is a written proof awaiting formalization. This draft has not had human peer review.\par}
+
+\head{1}{What degrees can tell us}
+Write $N=\cn n3$, $m(G)=|\cl(G)|$, and let $Q(G)$ be the sum of the squares of the triple weights. The estimates here build on our first Tur\'an result~[2]. We include the details since the margin needed for second place is different.
+\sh{A comparison graph}
+Every $K_{r+1}$-free graph $G$ has a complete $r$-partite graph $H$ on the same vertices, allowing empty parts, with $d_G(v)\le d_H(v)$ for each $v$. Use the degree comparison of Erd\H{o}s~[3]. Choose a maximum-degree vertex $v$, put $U=N_G(v)$ and take its complement $A=V(G)\setminus U$ as one part. The subgraph on $U$ is $K_r$-free. Recurse there with $r-1$ parts and add all edges between $U$ and $A$. For $r=1$ the input is edgeless. On an empty vertex set take empty parts.
+
+Each vertex in $A$ now has the old maximum degree $|U|$, and each vertex in $U$ can only gain degree. Equality in every degree forces all cross edges to have been present and equality inside $U$. Then $A$ was independent. Induction gives $G=H$.
+
+\sh{Two sums that increase under balancing}
+Put
+\[
+ f(d)=\cn{n-1}{2}-\cn{n-1-d}{2}=\frac{d(2n-3-d)}2,\qquad b(d)=d^2 f(d).
+\]
+Every connected triple through a vertex contains at least one of its neighbours. Counting incidences gives
+\[
+ 3m(G)\le\sum_v f(d_G(v)),\qquad Q(G)\le\sum_v b(d_G(v)).
+\]
+Both functions are nondecreasing on the integer degree range since $f(d)-f(d-1)=n-1-d$. Both bounds are exact in a complete multipartite graph, where a triple is disconnected precisely when it lies in one part. Thus $m(G)\le m(H)$ and $Q(G)\le Q(H)$.
+
+In a complete multipartite graph, a part of size $a$ contributes $P(a)=a(n-a)^3(n+a-3)/2$ to $Q$. Balance sizes $x\ge y+2$ by taking one vertex from $x$ to $y$. This does not decrease $m=N-\sum_i\cn{a_i}3$ and raises the edge count by $x-y-1>0$. It increases $Q$ by at least $3N/2$. Indeed, set $z=x-y-2$, $w=n-x-y$. For the change $J$ in $Q$ expansion gives
+\[
+\begin{aligned}
+4J&=(z+1)(6N+R),\\
+R&=z^3+(2y+1)z^2+(16y+4)z+12y^2+24y\\
+ &\quad +w\bigl(5z^2+(36y+16)z+36y^2+48y+2\bigr)\\
+ &\quad +3w^2(7z+14y+3)+7w^3\ge0 .
+\end{aligned}
+\]
+Every move reduces the sum of squared sizes. Eventually the sizes are balanced. This also proves the ordinary edge bound $e(G)\le e(T)$, with equality only at $T$ up to isomorphism.
+
+\head{2}{A comparison with the runner-up}
+\lead{The deviation term.}Write $w_A$ for a triple weight and $V_s(G)=\sum_{A\in\cl(G)}(w_A-s)^2$. For any $s>0$ the identity $2sw=w^2+s^2-(w-s)^2$ gives
+\begin{equation}\label{eq:mid}
+ 2s F(G)=Q(G)+s^2m(G)-V_s(G).
+\end{equation}
+Hence a candidate $C$ beats $G$ strictly if $m(C)\ge m(G)$ and $Q(C)-Q(G)>V_s(C)$. We can choose $s$ for the candidate alone.
+
+\sh{The deviation cost of one move}
+Take $r\ge3$ and any $B_p$. Put $D=n-p$. All degrees lie in $[D-1,D+1]$ and $n\ge2p+1$ since a third part is present in $T$. Choose a uniformly random triple from \emph{all} $N$ triples and write $Y$ for the sum of its squared degrees. Take $s=\ee\sqrt Y$. Then
+\[
+ \frac{V_s(B_p)}N\le\Var(\sqrt Y)
+ \le \frac{\Var(Y)}{12(D-1)^2}
+ \le \frac{n-3}{n-1}\frac{D^2}{(D-1)^2}
+ \le\frac{n^2(n-3)}{(n-2)^2(n-1)}<\frac32 .
+\]
+For the second inequality use an independent copy $Y'$ and divide $(Y-Y')^2$ by $(\sqrt Y+\sqrt{Y'})^2\ge12(D-1)^2$. For the third, sampling three values without replacement multiplies the population variance by $3(n-3)/(n-1)$ for their sum. Each pair of draws has covariance equal to minus the population variance divided by $n-1$. The squared degrees lie in an interval of length $4D$, so their variance is at most $4D^2$ by measuring from its midpoint. The last strict inequality reduces to $(n-4)^2(n-1)+4>0$.
+
+\sh{When the comparison graph is unbalanced}
+Balance $H$ to $T$ as on the previous page. The last move starts with either $p-1,p+1$ or $q-1,q+2$. In the second case choose a third part of size $q$ or $q+1$. If it has size $q$, first move a vertex from $q+2$ into it. If it has size $q+1$, first move one of its vertices into $q-1$. A final balancing move now starts from some $B_p$ in either case.
+
+If the resulting chain has at least two moves, the penultimate graph beats $G$ by~\eqref{eq:mid}, since its $Q$ exceeds $Q(G)$ by at least $3N/2$. Suppose instead that $H=B_p$ and $G\ne H$. The degree losses sum to at least two, by parity and the equality condition in Section~1. Each unit lost from degree $d$ costs at least $d f(d)$ in the bound for $Q$, since $b(d)-b(e)\ge(d-e)d f(d)$ for $0\le e\le d$. Here $d\ge D-1\ge(n-1)/2$. Substitution gives
+\[
+ d f(d)-3N/4\ \ge\ (n-1)((n-2)^2+1)/16>0 .
+\]
+Thus $G$ again loses to $B_p$. Only the candidates themselves remain in this case.
+
+
+\head{3}{Four missing degree units}
+We turn to $H=T$, identifying the vertices using the construction in Section~1. Write $h=e(T)-e(G)$. A nonwinner has $h\ge1$. The sum of the degree losses is $2h$, but these losses need not be spread evenly. We first treat $h\ge2$.
+
+\sh{Controlling concentration}
+Let $\delta$ be the minimum degree of $T$, $d=d_T(v)$ and $k=d-d_G(v)$. Deleting a vertex from a largest part gives $T_r(n-1)$. Applying the edge bound to $G-v$ gives
+\[
+ e(G)-d_G(v)\le e(T)-\delta,\qquad k\le h+d-\delta .
+\]
+Retain $k'=\min(k,2+d-\delta)$ units at each vertex. Since $h\ge2$, we have $k'\ge 2k/h$, so at least four units remain overall. Assume for this estimate $\delta\ge2$ and $\delta\le n-2$. Then $d-k'\ge\delta-2$ and $d\le\delta+1$, so
+\[
+\begin{aligned}
+ b(d)-b(d-k')&= k'(2d-k')f(d)+(d-k')^2\bigl(f(d)-f(d-k')\bigr)\\
+ &\ge k'\bigl((2\delta-2)f(\delta)+(\delta-2)^2(n-\delta-2)\bigr).
+\end{aligned}
+\]
+Indeed each unit costs at least $n-1-d$ in $f$. Consequently
+\begin{equation}\label{eq:L}
+ Q(T)-Q(G)\ge L:=4\bigl((2\delta-2)f(\delta)+(\delta-2)^2(n-\delta-2)\bigr).
+\end{equation}
+
+\sh{Comparison for three or more parts}
+For $r\ge3$ choose $p=q$ if at least two such parts exist, otherwise $p=q+1$. The case $p=1$ will follow from the single-edge comparison in Section~5. For $p\ge2$ the hypotheses on $\delta$ hold. Counting inside parts gives
+\[
+ m(T)-m(B_p)=p-1,\qquad Q(T)-Q(B_p)=M_p:=2P(p)-P(p-1)-P(p+1).
+\]
+We have $m(G)\le m(B_p)$. Indeed, if $p=q$, four lost units cost at least $4(q-1)$ in the sum of the $f$'s. If $p=q+1$, only $q$ vertices lie in the sole smaller part. Only the first lost unit at such a vertex can cost $q-1$ instead of at least $q$. Thus four units cost at least $4q-q$. In either case we lose at least $3(p-1)$.
+
+It remains to show $L-M_p>3N/2$. Set $u=p-2$. In the table $v$ is nonnegative because there are two $p$-parts and a third of size at least $p-1$, or of size $p+1$ in the second row. Expansion gives $4(L-M_p-3N/2)$ as
+\[
+181u^3+189u^2v+63uv^2+7v^3+au^2+buv+cv^2+du+ev+g .
+\]
+\begin{center}\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule $\delta$ & $v$ & $a$ & $b$ & $c$ & $d$ & $e$ & $g$\\\midrule
+$n-p$ & $n-3p+1$ &420 &276 &48 &339 &113 &84\\
+$n-p-1$ & $n-3p-1$ &606 &432 &90 &519 &245 &46\\\bottomrule
+\end{tabular}
+\end{center}
+Both rows are positive. Section~2 now gives $F(G)<F(B_p)$.
+
+\head{4}{The exceptional five-cycle}
+Assume $H=T$ and $h=1$. At a recursive cut $A,U$ in Section~1 let $k$ count the edges inside $A$, $b_0$ the missing cross edges, and $c$ the edge deficit of the recursive comparison on $U$. Each vertex of $A$ has degree at most $|U|$ in this subproblem, so its missing cross edges number at least its neighbours inside $A$. Therefore
+\[
+ b_0\ge 2k,\qquad h=b_0-k+c .
+\]
+All three quantities are nonnegative integers. If $c=1$, the cut is exact and the same argument applies inside $U$. Otherwise $c=0$, so the graph on $U$ equals its comparison graph by Section~1. There are just two possibilities.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $k=0,\ b_0=1$. The graph is $T$ with one edge deleted.
+\item $k=1,\ b_0=2$. Each endpoint of the internal edge misses one cross edge. The chosen vertex in $A$ is isolated within $A$, so $|A|\ge3$.
+\end{itemize}
+In the second case the two missed vertices must cover an entire part of the complete multipartite graph on $U$. Otherwise, taking a common neighbour from every remaining part, together with the internal edge, gives a forbidden clique at that recursion level. All parts have size at least $|A|-1$ by balance. Hence $|A|=3$ and the covered part has size two. The missed vertices are distinct. These five vertices form a cycle $C_5$, joined to all remaining parts, which have sizes two or three. Related edge-extremal structure appears in Kang and Pikhurko~[4].
+
+\sh{Why this cycle cannot finish second}
+Let $U_*(G)$ sum the norms over \emph{all} triples and $\elloss(G)$ sum them over the disconnected ones. Thus $F=U_*-\elloss$. The function $U_*$ of the degree vector is symmetric and convex. Replacing two equal entries $a,a$ by $a-1,a+1$ cannot lower it, since the old vector is the midpoint of the two orders of the new entries.
+
+Take $r\ge3$ and put $d=n-3$. The five cycle vertices have degree $d$. Five triples on the cycle are disconnected. Every triple spanning distinct joined blocks is connected. We need only compare the blocks being replaced.
+
+\lead{Another part of size two.}Replace the cycle and this part by three independent parts of sizes $1,3,3$ with all cross edges present. This yields $B_2$. In the degree vector, two entries $d+1,d+1$ spread to $d,d+2$. The omitted weight on these blocks drops from $5\sqrt3\,d$ to $2\sqrt3\,d$.
+
+\lead{Only one part of size two in $T$.}There is another part of size three. Replace it and the cycle by parts of sizes $2,2,4$, obtaining $B_3$. Eight entries $d$ spread to four each of $d-1,d+1$. The omitted weight drops from $6\sqrt3\,d$ to $4\sqrt3(d-1)$.
+
+In both cases the score increases strictly. The two-part case is handled in Section~6.
+
+\head{5}{Deleting one edge versus moving a vertex}
+Continue with $r\ge3$. For $E=T-e$, suppose the deleted edge joins parts of sizes $a,b$. Old disconnected triples containing one endpoint lose at most $1/\sqrt3$ each, since a norm is at least the sum of the three degrees divided by $\sqrt3$. The $a+b-2$ newly disconnected triples contain both endpoints and one other vertex of either part. Thus, writing $\lambda$ for a lower bound on the mean degree within each new triple,
+\begin{equation}\label{eq:omitted}
+ \frac{\elloss(E)-\elloss(T)}{\sqrt3}\ge
+ (a+b-2)\lambda-\frac{\cn{a-1}{2}+\cn{b-1}{2}}3 .
+\end{equation}
+For $B_p$, put $D=n-p$. Each disconnected triple lies inside one part, giving
+\[
+ \frac{\elloss(B_p)-\elloss(T)}{\sqrt3}
+ =\cn{p-1}3(D+1)+\cn{p+1}3(D-1)-2\cn p3D=(p-1)(D-p+1).
+\]
+\lead{Equal parts $p,p$.}If $p=1$, $E=B_1$ up to relabelling. Otherwise $U_*(B_p)\ge U_*(E)$ by spreading $p-1$ pairs $D,D$ to $D-1,D+1$. Using $\lambda=D-2/3$ in~\eqref{eq:omitted} gives
+\[
+ (\elloss(E)-\elloss(B_p))/\sqrt3\ \ge\ (p-1)\bigl(D+(2p-5)/3\bigr)>0.
+\]
+
+\lead{Unequal parts $p-1,p$ with two or more large parts.}Compare to $B_p$. Deleting an edge between two large parts instead spreads one pair $D,D$ of the degree vector of $E$. Hence $U_*(B_p)\ge U_*(E)$. Here $\lambda=D-1/3$ gives a lower bound of
+$(p-2)D+2(p-1)^2/3>0$ on $(\elloss(E)-\elloss(B_p))/\sqrt3$.
+
+\lead{Unequal parts $p,p+1$ with just one large part.}Compare to $B_p$ using two small parts. Then $D\ge2p+1$. Let $E'$ delete an edge between those small parts. Passing from $E'$ to $E$ spreads two entries $D-1,D-1$ into $D,D-2$. Apply the tangent bound $\sqrt{z'}-\sqrt z\le(z'-z)/(2\sqrt z)$ on every triple of $E'$, including disconnected triples. By symmetry the coefficients of the two squared-degree changes agree after summing, and their changes sum to two. Since every old degree is at least $D-1$,
+\[
+ U_*(E)-U_*(B_p)\le U_*(E)-U_*(E')\le\frac{\cn{n-1}2}{\sqrt3(D-1)} .
+\]
+Meanwhile $\lambda=D-4/3$ gives
+\[
+ \frac{\elloss(E)-\elloss(B_p)}{\sqrt3}\ge pD+(2p^2-12p+6)/3
+ >\frac{(n-1)(n-2)}{6(D-1)}.
+\]
+For $p=1$ compare $D-4/3$ to $D/6$. For $p\ge2$ the middle expression is at least $2D-4$, while $D\ge5$ and $n\le3D/2$. This proves strict loss in all mixed cases.
+
+\lead{The case left in Section 3.}If $p=1$, every part of $T$ has size at most two. The isolated vertex in each recursive part precludes any internal edge, so $G\subseteq T$. When $h\ge2$ it is a proper subgraph of some $T-e$. That graph is connected, since the ends of $e$ share a neighbour in a third part. Each of its edges lies in a connected triple. Removing one strictly lowers $F$, and further removals cannot increase it.
+
+
+\head{6}{The triangle-free case}
+Let $r=2$, $n=2q+t$, $t\in\{0,1\}$, and write $C=K_{q-1,q+t+1}$. On three vertices the sole winning shape is a two-edge path, and the two other triangle-free shapes have score zero.
+
+\lead{Orders four and five.}A bipartite graph on four or five vertices is contained in $T$ or $C$ after choosing a bipartition with both parts nonempty. Every proper subgraph of $C$ loses strictly since $C$ is connected. A proper subgraph of $T$ is contained in $T-e$. At order four the latter scores at most $2\sqrt{12}<3\sqrt{11}=F(C)$. At order five $T-e$ has six connected triples and at most one vertex of degree three, so each weight is at most $\sqrt{17}<\sqrt{18}$. Here $F(C)=6\sqrt{18}$. The only nonbipartite triangle-free possibility is the chordless five-cycle. It scores $5\sqrt{12}<6\sqrt{18}$.
+
+\sh{Orders at least six}
+Now $q\ge3$. Neighbours of adjacent vertices are disjoint, and every connected triple is a path. Thus
+\[
+ m(G)=\tfrac12\sum_{uv\in E(G)}(d_u+d_v-2)\le(n-2)e(G)/2,
+ \qquad m'=m(C)=\tfrac12(n-2)(q-1)(q+t+1).
+\]
+For $C$, put $a=q-1$, $b=q+t+1$. The two possible weights differ by at most $(b-a)/\sqrt3$. Indeed the difference equals $(b^2-a^2)/(\sqrt{2a^2+b^2}+\sqrt{a^2+2b^2})$, and the denominator is at least $\sqrt3(a+b)$ by adding the vectors $(a,a,b)$ and $(b,b,a)$. At their midpoint $V_s(C)\le3m'/4$ since $b-a\le3$.
+
+If $H$ is unbalanced, the last graph before $T$ on any balancing chain is $C$. An earlier graph is excluded by Section~2's identity and the gain $3N/2$. When $H=C$ and $G\ne H$, the cost in $Q$ is at least $I=2(q-1)f(q-1)$ by the degree-loss estimate. Always $m(G)\le m'$ in these cases.
+
+If $H=T$ and $h\ge2$, then $e(G)\le e(C)$, giving $m(G)\le m'$. Apply~\eqref{eq:L} at $\delta=q$. If $H=T$ and $h=1$, Section~4 forces $G=T-e$ since the cycle case requires $n=5$. This deletion destroys exactly $n-2$ triples, so again $m(G)\le m'$. Put $M=Q(T)-Q(C)$ and $R=Q(T)-Q(T-e)$. Then
+\[
+\begin{aligned}
+ M&=P(q)+P(q+t)-P(q-1)-P(q+t+1),\\
+ R&=\sum_{d\in\{q,q+t\}}^{\!*}\big[(2d-1)f(d)+(n-2)(d-1)^2+(n-d-1)d^2\big].
+\end{aligned}
+\]
+The starred sum has one term per endpoint, even for equal degrees. Account first for the reduced endpoint degrees, then remove the lost triples, including their third vertices.
+
+For $u=q-3$ the rows give the coefficients of $8(\mathrm{cost}-3m'/4)$ in descending powers. All are positive, proving $F(C)>F(G)$ for every remaining competitor.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule Cost & $t=0$ & $t=1$\\\midrule
+$I$ & $(18,104,200,128)$ & $(18,111,219,138)$\\
+$R-M$ & $(74,488,1048,736)$ & $(58,431,987,714)$\\
+$L-M$ & $(106,576,1072,656)$ & $(90,471,635,58)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{7}{When two different moves are possible}
+It remains to compare $S=B_q$ and $J=B_{q+1}$ when $2\le t\le r-2$. We first estimate the unrestricted norm sum $U_*$ on each graph. Put
+\[
+ H_0=2(n-q)-1,\qquad h_i=2d_i-H_0,\qquad P_j=\sum_i h_i^j .
+\]
+Here $H_0\ge9$. On $S$ the values $h_i$ lie in $\{-1,1,3\}$, and on $J$ in $\{-3,-1,1\}$. For a triple let $x$ be the mean of its three $h_i$ and $v$ their variance with divisor three. The weight divided by $\sqrt3$ is
+\begin{equation}\label{eq:taylor}
+ \frac12\sqrt{(H_0+x)^2+v}
+ =\frac{H_0+x}{2}+\frac{v}{4H_0}-\frac{xv}{4H_0^2}+\rho .
+\end{equation}
+This is an exact expansion. With $y=H_0+x$, rationalizing twice gives
+\[
+ \rho=\frac{vx^2}{4H_0^2 y}
+ -\frac{v^2}{4y(\sqrt{y^2+v}+y)^2}.
+\]
+The values in each graph lie in an interval of length four, so $v\le4$. If $v>0$, then $|x|\le7/3$ since at least two of the entries differ by at least two. Also $y\ge H_0-3>0$. Hence
+\begin{equation}\label{eq:error}
+ -\frac{v}{4(H_0-3)^3}\le \rho\le\frac{49v}{36(H_0-3)^3}.
+\end{equation}
+
+\sh{Summing the moments}
+Sum over every unordered triple, including those in a single part. For three values $a,b,c$,
+\[
+ 9v=(a-b)^2+(b-c)^2+(c-a)^2,\quad
+ 27xv=2(a^3+b^3+c^3)-6abc .
+\]
+Each pair occurs $n-2$ times. Using $6\sum_{i<j<k} h_ih_jh_k=P_1^3-3P_1P_2+2P_3$ gives
+\[
+ 9\sum v=(n-2)(nP_2-P_1^2),\qquad
+ 27\sum xv=n(n-3)P_3-P_1^3+3P_1P_2.
+\]
+The changes in the multiplicities of $-3,-1,1,3$ from $J$ to $S$ are
+\[
+ (-(q+2),\ 3(q+1),\ -3q,\ q-1).
+\]
+Thus $P_1=P_*:=n-2(q+1)t-4$ is common to both, and the differences in $P_2,P_3$ are $-24,24(2q+1)$ respectively. The common first moment also follows from each graph losing one edge from $T$. Finally $P_2=n+8k$, where $k$ counts the entries of absolute value three. These counts are $q-1$ on $S$ and $q+2$ on $J$.
+
+\head{8}{The exact choice of part size}
+For this section write $H=H_0$. Subtract the expansions~\eqref{eq:taylor}, using the moment sums in Section~7. For the omitted terms, Section~5 gives
+\[
+ (\elloss(J)-\elloss(S))/\sqrt3=q(n-2q-1)-(q-1)(n-2q+1)=n-4q+1 .
+\]
+It follows that $(F(S)-F(J))/\sqrt3$ equals
+\[
+ n-4q+1-\frac{2n(n-2)}{3H}
+ -\frac{2\big(n(n-3)(2q+1)-3P_*\big)}{9H^2}
+ +\sum_S\rho-\sum_J\rho.
+\]
+Multiply by $324H^2(H-3)^3$. Define the following integers.
+\[
+\begin{aligned}
+ A(P)&=36(H-3)^3\big[9H^2(n-4q+1)-6Hn(n-2)\\
+     &\hspace{39mm} -2\{n(n-3)(2q+1)-3P\}\big],\\
+ V(k,P)&=(n-2)\big(n(n+8k)-P^2\big),\\
+ V_S&=V(q-1,P_*),\qquad V_J=V(q+2,P_*).
+\end{aligned}
+\]
+Here $V_S,V_J$ are nine times the respective sums of $v$. By~\eqref{eq:error}, a sufficient condition for $S$ to win is $C_S>0$, and for $J$ to win is $C_J>0$, where
+\[
+ C_S=A(P_*)-H^2(49V_J+9V_S),\qquad
+ C_J=-A(P_*)-H^2(49V_S+9V_J).
+\]
+\lead{At least seven parts.}We have $n\ge7q+2$ and $P_*\ge-n-4$ since $n-(q+1)t=q(r-t)\ge0$. In $C_S$ replace $P_*$ by $-n-4$ in $A$, and by zero in both $V$ terms. This gives a lower bound. On putting $n=7q+2+x,\ q=1+u$, the resulting polynomial in $u,x$ has 28 nonzero coefficients, the smallest 6912, and a positive constant term.
+
+\lead{Four to six parts.}Put $n=rq+t$ in each margin. For each row, $C_J$ at $q=b+u$ has seven positive coefficients. For smaller $q$ the last column gives the minimum of $C_S$ by integer substitution.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}rrr rr@{}}
+\toprule $r$&$t$&$b$ & Least coefficient of $C_J$ & $\min_{1\le q<b} C_S$\\\midrule
+4&2&2&4\,976\,640&3\,522\,528\\
+5&2&3&13\,344\,768&28\,239\,816\\
+5&3&3&13\,344\,768&119\,088\,288\\
+6&2&6&18\,144\,000&117\,129\,312\\
+6&3&7&18\,144\,000&360\,746\,712\\
+6&4&8&18\,144\,000&917\,877\,408\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the large pair wins exactly when $q\ge b$ in the table. The margins are strict. Together with the preceding reductions this proves Theorem~1. The accompanying \texttt{Choice.lean} checks these sign decisions over the integers.
+
+
+\head{9}{Two sharp constants for the gap}
+\panel{\lead{Theorem 2.}For $n\ge3$ the best constant in $\Delta_{n,r}\ge c\,n(n-2)$ is
+\[
+ c=\frac{2\sqrt3-\sqrt6}{3}.
+\]
+Equality occurs only at $(3,3)$. For $n\ge4$ the best constant is $2\sqrt3/9$. This stronger bound is strict at every finite order and approached by even orders with $r=2$.}
+
+For $n=3$ the gaps at $r=2,3$ are $\sqrt6$ and $2\sqrt3-\sqrt6$ respectively. Since $(2-\sqrt2)/3<2/9$, it remains to prove the stronger bound for $n\ge4$ and its sharpness. Write $C$ for a candidate, $M=Q(T)-Q(C)$, $m_0=m(T)-m(C)$ and $s=\sqrt3\,d$. By~\eqref{eq:mid} we need
+\begin{equation}\label{eq:margin}
+ M+3d^2m_0-V_s(T)+V_s(C)-\tfrac43 d\,n(n-2)>0.
+\end{equation}
+
+\lead{Three or more parts.}For $C=B_p$ let $D=n-p$. Put $d=D-1/2$ if $p=q$, and $d=D+1/2$ otherwise. All degrees of $T$ are within $1/2$ of $d$, so $V_s(T)\le3N/4$. We have $M=M_p$ and $m_0=p-1$. Drop $V_s(C)$. For $p\ge2$ replace $d$ by $D-1/2$ in the positive term and $D+1/2$ in the negative one. Set $u=p-2$, $v=n-3p+1\ge0$. The resulting lower bound multiplied by 24 is
+\[
+ 303u^3+543u^2v+732u^2+221uv^2+1000uv+459u
+ +13v^3+172v^2+379v+30.
+\]
+For $p=1$ keep $d=D-1/2$ throughout. With $v=n-4$, the corresponding expression is $13v^3+61v^2+74v+8$. Both are positive.
+
+\lead{Two parts, odd order.}Take $d=q+1/2$, $u=q-2$. Now $m_0=n-2$, $M$ is as in Section~6 and $V_s(T)\le3N/4$. Dropping $V_s(C)$ gives a lower bound of $(44u^3+340u^2+929u+705)/12$ in~\eqref{eq:margin}.
+
+\lead{Two parts, even order.}Take $d=q$, $u=q-2$. Here $V_s(T)=0$, $m_0=q-1$, $M=2q^3+q-3$. The $m'=(q^2-1)(q-1)$ weights of $C$ have squares $3q^2\pm2q+3$. By rationalization,
+\[
+ \frac{2q-3}{\sqrt3(2q+1)}\le |w_A-s|\le\frac{2q+3}{\sqrt3(2q-1)} .
+\]
+Use the lower bound squared times $m'$ for $V_s(C)$ in~\eqref{eq:margin}. Multiplication by $3(2q+1)^2$ gives $8u^4+120u^3+518u^2+834u+428>0$.
+
+Both bounds on $|w_A-s|$ tend to $1/\sqrt3$. Hence $V_s(C)/q^3\to1/3$. In~\eqref{eq:mid} the numerator $M+3q^2m_0+V_s(C)$ divided by $q^3$ tends to $2+3+1/3$. Dividing by $2\sqrt3 q\,n(n-2)$ in the original ratio yields $\Delta_{2q,2}/[2q(2q-2)]\to2\sqrt3/9$.
+
+\head{10}{Evaluation, checks and sources}
+\sh{Computing the exact score}
+For a list of part sizes $a_1,\ldots,a_r$ summing to $n$, sum over the ways of choosing three vertices from at least two parts. With $m_i$ the number chosen from part $i$, define
+\[
+ \Phi(a_1,\ldots,a_r)=
+ \sum_{\substack{0\le m_i\le2\\\sum_i m_i=3}}
+ \left(\prod_i\cn{a_i}{m_i}\right)\sqrt{\sum_i m_i(n-a_i)^2}.
+\]
+The condition $m_i\le2$ removes precisely the disconnected triples. The exact gap is $\Phi$ on the balanced sizes minus $\Phi$ on the sizes from Theorem~1. At $(3,2)$ use $\Phi(3,0)=0$ for the second score.
+
+For the six-vertex illustration, $\Phi(2,2,2)=80\sqrt3$. The degrees in the graph with parts $(1,2,3)$ are $5,4,4,3,3,3$. There are 19 connected triples. Grouping by degree gives
+\[
+ \Phi(1,2,3)=\sqrt{57}+3\sqrt{43}+6\sqrt{50}+3\sqrt{41}+6\sqrt{34}.
+\]
+The difference is approximately $14.720424$.
+
+\sh{What the checks cover}
+The Lean 4.37.0 project proves both sharp constants and the equality statement of Theorem~2 for arbitrary finite vertex types. A \href{https://github.com/volodimier/triplet-sombor-runner-up/blob/main/paper/Direct-gap.md}{separate direct proof} explains how the verified argument avoids the classification. It bounds the loss in each possible final balancing step without comparing the two possible moves to one another.
+
+For Theorem~1, Lean checks the cases $n=3$ and $r=n$, existence of the selected pair for $r\ge3$, the changes in the two moments, the remainder bound in Section~7 and the integer sign test in Section~8. The general reduction to the listed shapes and the full comparison of their scores remain written arguments. Neither proof relies on extrapolation from finite tests.
+
+The C++ check covers all $2\,131\,016$ labelled simple graphs on three through seven vertices. A separate search using degree bounds covers all 135 pairs $(n,r)$ through $n=17$. Direct radical bounds also confirm the choice of move in $1\,785$ cases with both sizes repeated ($4\le r\le17$, $1\le q\le17$).
+
+\sh{Sources and scope}
+\begingroup\small\raggedright
+\newcommand{\refitem}[1]{\par\hangindent=19pt\hangafter=1\makebox[19pt][l]{{\sffamily\bfseries\color{sea}[#1]}}}
+\refitem{1}X.~Ding, X.~Zuo and A.~Jahanbani. \href{https://doi.org/10.46793/match.98-1.46726}{On the Triplet Sombor Index: Corrections and Extremal Results}. \emph{MATCH} \textbf{98} (2027), 457--476. See the connected-triple definition, edge monotonicity and Conjecture~2 on the triangle-free maximum.
+\refitem{2}V.~Osmuk (project lead). \href{https://github.com/volodimier/triplet-sombor-turan/tree/4e2a401f8184e5b5beb3772da118f5c361df3f7b}{A quantitative Tur\'an theorem for the triplet Sombor index}. \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000225\&version=1}{Palomar 000225 v1}. The registered result proves first place and a lower bound on the loss. The present draft studies second place.
+\refitem{3}O.~Pikhurko and A.~Taraz. \href{https://opikhurko.warwick.ac.uk/E/PikhurkoTaraz05ejc.pdf}{Degree sequences of $F$-free graphs}, equation~(2), on the degree comparison of Erd\H{o}s.
+\refitem{4}M.~Kang and O.~Pikhurko. \href{https://matstud.org.ua/texts/2005/24_1/24_1_012_020.pdf}{Maximum $K_{r+1}$-free graphs which are not $r$-partite}. \emph{Matematychni Studii} \textbf{24} (2005), 12--20. Their objective is the edge count.
+\par\endgroup
+\lead{Provenance.}Claude's review of [2] suggested the one-vertex pattern. Under Volodymyr Osmuk's direction, ChatGPT and Codex developed the argument from preliminary working notes, wrote the checks and prepared this draft. Priority remains unconfirmed.
+\end{document}

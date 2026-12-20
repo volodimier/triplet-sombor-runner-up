@@ -1,0 +1,136 @@
+n=3, r=2, actual=(3,), sequences=4, tested=3
+n=3, r=3, actual=(1, 2), sequences=2, tested=2
+n=4, r=2, actual=(1, 3), sequences=3, tested=2
+n=4, r=3, actual=(2, 2), sequences=3, tested=2
+n=4, r=4, actual=(1, 1, 2), sequences=2, tested=2
+n=5, r=2, actual=(1, 4), sequences=7, tested=4
+n=5, r=3, actual=(1, 1, 3), sequences=3, tested=2
+n=5, r=4, actual=(1, 2, 2), sequences=2, tested=2
+n=5, r=5, actual=(1, 1, 1, 2), sequences=2, tested=2
+n=6, r=2, actual=(2, 4), sequences=2, tested=2
+n=6, r=3, actual=(1, 2, 3), sequences=3, tested=2
+n=6, r=4, actual=(2, 2, 2), sequences=2, tested=2
+n=6, r=5, actual=(1, 1, 2, 2), sequences=2, tested=2
+n=6, r=6, actual=(1, 1, 1, 1, 2), sequences=2, tested=2
+n=7, r=2, actual=(2, 5), sequences=7, tested=3
+n=7, r=3, actual=(1, 3, 3), sequences=6, tested=6
+n=7, r=4, actual=(1, 1, 2, 3), sequences=4, tested=5
+n=7, r=5, actual=(1, 2, 2, 2), sequences=2, tested=2
+n=7, r=6, actual=(1, 1, 1, 2, 2), sequences=2, tested=2
+n=7, r=7, actual=(1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=8, r=2, actual=(3, 5), sequences=2, tested=2
+n=8, r=3, actual=(2, 2, 4), sequences=2, tested=2
+n=8, r=4, actual=(1, 2, 2, 3), sequences=3, tested=2
+n=8, r=5, actual=(2, 2, 2, 2), sequences=2, tested=2
+n=8, r=6, actual=(1, 1, 2, 2, 2), sequences=2, tested=2
+n=8, r=7, actual=(1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=8, r=8, actual=(1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=9, r=2, actual=(3, 6), sequences=6, tested=3
+n=9, r=3, actual=(2, 3, 4), sequences=3, tested=2
+n=9, r=4, actual=(1, 2, 3, 3), sequences=5, tested=9
+n=9, r=5, actual=(1, 1, 2, 2, 3), sequences=4, tested=8
+n=9, r=6, actual=(1, 2, 2, 2, 2), sequences=2, tested=2
+n=9, r=7, actual=(1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=9, r=8, actual=(1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=9, r=9, actual=(1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=10, r=2, actual=(4, 6), sequences=2, tested=2
+n=10, r=3, actual=(2, 4, 4), sequences=5, tested=4
+n=10, r=4, actual=(2, 2, 2, 4), sequences=4, tested=6
+n=10, r=5, actual=(1, 2, 2, 2, 3), sequences=4, tested=12
+n=10, r=6, actual=(2, 2, 2, 2, 2), sequences=2, tested=2
+n=10, r=7, actual=(1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=10, r=8, actual=(1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=10, r=9, actual=(1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=10, r=10, actual=(1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=11, r=2, actual=(4, 7), sequences=6, tested=3
+n=11, r=3, actual=(3, 3, 5), sequences=2, tested=2
+n=11, r=4, actual=(2, 2, 3, 4), sequences=4, tested=5
+n=11, r=5, actual=(1, 2, 2, 3, 3), sequences=5, tested=13
+n=11, r=6, actual=(1, 1, 2, 2, 2, 3), sequences=5, tested=27
+n=11, r=7, actual=(1, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=11, r=8, actual=(1, 1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=11, r=9, actual=(1, 1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=11, r=10, actual=(1, 1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=11, r=11, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=12, r=2, actual=(5, 7), sequences=2, tested=2
+n=12, r=3, actual=(3, 4, 5), sequences=2, tested=2
+n=12, r=4, actual=(2, 3, 3, 4), sequences=3, tested=2
+n=12, r=5, actual=(1, 2, 3, 3, 3), sequences=6, tested=15
+n=12, r=6, actual=(1, 2, 2, 2, 2, 3), sequences=4, tested=17
+n=12, r=7, actual=(2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=12, r=8, actual=(1, 1, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=12, r=9, actual=(1, 1, 1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=12, r=10, actual=(1, 1, 1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=12, r=11, actual=(1, 1, 1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=12, r=12, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=13, r=2, actual=(5, 8), sequences=6, tested=3
+n=13, r=3, actual=(3, 5, 5), sequences=4, tested=2
+n=13, r=4, actual=(2, 3, 4, 4), sequences=5, tested=5
+n=13, r=5, actual=(1, 3, 3, 3, 3), sequences=6, tested=16
+n=13, r=6, actual=(1, 2, 2, 2, 3, 3), sequences=5, tested=18
+n=13, r=7, actual=(1, 1, 2, 2, 2, 2, 3), sequences=5, tested=38
+n=13, r=8, actual=(1, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=13, r=9, actual=(1, 1, 1, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=13, r=10, actual=(1, 1, 1, 1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=13, r=11, actual=(1, 1, 1, 1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=13, r=12, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=13, r=13, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=14, r=2, actual=(6, 8), sequences=2, tested=2
+n=14, r=3, actual=(4, 4, 6), sequences=2, tested=2
+n=14, r=4, actual=(3, 3, 3, 5), sequences=3, tested=3
+n=14, r=5, actual=(2, 2, 3, 3, 4), sequences=5, tested=16
+n=14, r=6, actual=(1, 2, 2, 3, 3, 3), sequences=6, tested=20
+n=14, r=7, actual=(1, 2, 2, 2, 2, 2, 3), sequences=4, tested=23
+n=14, r=8, actual=(2, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=14, r=9, actual=(1, 1, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=14, r=10, actual=(1, 1, 1, 1, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=14, r=11, actual=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=14, r=12, actual=(1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=14, r=13, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=14, r=14, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=15, r=2, actual=(6, 9), sequences=6, tested=3
+n=15, r=3, actual=(4, 5, 6), sequences=2, tested=2
+n=15, r=4, actual=(3, 3, 4, 5), sequences=3, tested=5
+n=15, r=5, actual=(2, 3, 3, 3, 4), sequences=3, tested=2
+n=15, r=6, actual=(1, 2, 3, 3, 3, 3), sequences=6, tested=21
+n=15, r=7, actual=(1, 2, 2, 2, 2, 3, 3), sequences=4, tested=24
+n=15, r=8, actual=(1, 1, 2, 2, 2, 2, 2, 3), sequences=5, tested=51
+n=15, r=9, actual=(1, 2, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=15, r=10, actual=(1, 1, 1, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=15, r=11, actual=(1, 1, 1, 1, 1, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=15, r=12, actual=(1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=15, r=13, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=15, r=14, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=15, r=15, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=16, r=2, actual=(7, 9), sequences=2, tested=2
+n=16, r=3, actual=(4, 6, 6), sequences=4, tested=4
+n=16, r=4, actual=(3, 4, 4, 5), sequences=3, tested=8
+n=16, r=5, actual=(2, 3, 3, 4, 4), sequences=5, tested=6
+n=16, r=6, actual=(1, 3, 3, 3, 3, 3), sequences=5, tested=22
+n=16, r=7, actual=(1, 2, 2, 2, 3, 3, 3), sequences=6, tested=26
+n=16, r=8, actual=(1, 2, 2, 2, 2, 2, 2, 3), sequences=4, tested=30
+n=16, r=9, actual=(2, 2, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=16, r=10, actual=(1, 1, 2, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=16, r=11, actual=(1, 1, 1, 1, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=16, r=12, actual=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=16, r=13, actual=(1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=16, r=14, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=16, r=15, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=16, r=16, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+n=17, r=2, actual=(7, 10), sequences=6, tested=3
+n=17, r=3, actual=(5, 5, 7), sequences=2, tested=2
+n=17, r=4, actual=(3, 4, 5, 5), sequences=6, tested=8
+n=17, r=5, actual=(3, 3, 3, 3, 5), sequences=6, tested=10
+n=17, r=6, actual=(2, 2, 3, 3, 3, 4), sequences=6, tested=32
+n=17, r=7, actual=(1, 2, 2, 3, 3, 3, 3), sequences=5, tested=27
+n=17, r=8, actual=(1, 2, 2, 2, 2, 2, 3, 3), sequences=4, tested=31
+n=17, r=9, actual=(1, 1, 2, 2, 2, 2, 2, 2, 3), sequences=5, tested=66
+n=17, r=10, actual=(1, 2, 2, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=17, r=11, actual=(1, 1, 1, 2, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=17, r=12, actual=(1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=17, r=13, actual=(1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2), sequences=2, tested=2
+n=17, r=14, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2), sequences=2, tested=2
+n=17, r=15, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2), sequences=2, tested=2
+n=17, r=16, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2), sequences=2, tested=2
+n=17, r=17, actual=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2), sequences=2, tested=2
+PASS. All 135 pairs through n=17, including the tie at (3,2).

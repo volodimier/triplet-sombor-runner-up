@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RunnerUp.uniform_gap",
+    "RunnerUp.strict_gap",
+    "RunnerUp.larger_gap_fails",
+    "RunnerUp.three_three_attained",
+    "RunnerUp.three_two_score",
+    "RunnerUp.three_two_tie",
+    "RunnerUp.three_three",
+    "RunnerUp.larger_four_fails",
+    "RunnerUp.unrestricted",
+    "RunnerUp.unrestricted_attained"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

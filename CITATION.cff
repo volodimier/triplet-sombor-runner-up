@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+title: "Sharp uniform gaps for the triplet Sombor index"
+message: >-
+  Cite the revision you used. Volodymyr Osmuk directed this project.
+  OpenAI ChatGPT and Codex generated the mathematics, Lean proofs and
+  exposition. See the README for the scope of the formal verification.
+authors:
+  - family-names: Osmuk
+    given-names: Volodymyr
+    orcid: "https://orcid.org/0009-0000-4026-2249"
+repository-code: "https://github.com/volodimier/triplet-sombor-runner-up"
+license: MIT

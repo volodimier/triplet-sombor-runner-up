@@ -1,0 +1,43 @@
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output":
+   {"proc":
+    {"stdout": "",
+     "stderr": "bwrap: Can't create file /root: Read-only file system\n"}},
+   "judgement": "failure"},
+  "kernel_reports":
+  {"nanoda": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "lean4lean": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "con-ron": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "con-leche": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "Lean paranoid": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "Lean default": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+  "export_solution":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "export_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "config":
+  {"theorem_names":
+   ["RunnerUp.uniform_gap",
+    "RunnerUp.strict_gap",
+    "RunnerUp.larger_gap_fails",
+    "RunnerUp.three_three_attained",
+    "RunnerUp.three_two_score",
+    "RunnerUp.three_two_tie",
+    "RunnerUp.three_three",
+    "RunnerUp.larger_four_fails",
+    "RunnerUp.unrestricted",
+    "RunnerUp.unrestricted_attained"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_challenge":
+  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+ "judgement": "failure"}
