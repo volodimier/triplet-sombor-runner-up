@@ -84,7 +84,7 @@ Each box is a part. Moving a vertex changes $(2,2,2)$ to $(1,2,3)$. The scores d
 The gap always exceeds $2\sqrt3\, n(n-2)/9$ for $n\ge4$. The coefficient is best possible. The family with two equal parts comes arbitrarily close after dividing by $n(n-2)$. If we include three vertices, the triangle and the two-edge path set a different sharp coefficient (Section~9).
 
 \vfill
-{\small\color{muted}\rev{Verification status.} Lean 4 verifies the sharp bounds in Theorem~2 independently of Theorem~1. It also checks the runner-up at order three and when $r=n$. The full classification is a written proof awaiting formalization. This draft has not had human peer review.\par}
+{\small\color{muted}\rev{Verification status.} Lean 4 verifies the classification and equality cases in Theorem~1 for every admissible order and clique limit. A separate Lean proof establishes the sharp bounds in Theorem~2. This draft has not had human peer review.\par}
 
 \head{1}{What degrees can tell us}
 Write $N=\cn n3$, $m(G)=|\cl(G)|$, and let $Q(G)$ be the sum of the squares of the triple weights. The estimates here build on our first Tur\'an result~[2]. We include the details since the margin needed for second place is different.
@@ -150,7 +150,7 @@ Let $\delta$ be the minimum degree of $T$, $d=d_T(v)$ and $k=d-d_G(v)$. Deleting
 \[
  e(G)-d_G(v)\le e(T)-\delta,\qquad k\le h+d-\delta .
 \]
-Retain $k'=\min(k,2+d-\delta)$ units at each vertex. Since $h\ge2$, we have $k'\ge 2k/h$, so at least four units remain overall. Assume for this estimate $\delta\ge2$ and $\delta\le n-2$. Then $d-k'\ge\delta-2$ and $d\le\delta+1$, so
+Retain $k'=\min(k,2+d-\delta)$ units at each vertex. Since $h\ge2$, we have $hk\ge 2k$. The bound on $k$ gives $h(2+d-\delta)-2k\ge(h-2)(d-\delta)\ge0$. Thus $k'\ge 2k/h$, leaving at least four units overall. Assume for this estimate $\delta\ge2$ and $\delta\le n-2$. Then $d-k'\ge\delta-2$ and $d\le\delta+1$, so
 \[
 \begin{aligned}
  b(d)-b(d-k')&= k'(2d-k')f(d)+(d-k')^2\bigl(f(d)-f(d-k')\bigr)\\
@@ -192,7 +192,7 @@ All three quantities are nonnegative integers. If $c=1$, the cut is exact and th
 \item $k=0,\ b_0=1$. The graph is $T$ with one edge deleted.
 \item $k=1,\ b_0=2$. Each endpoint of the internal edge misses one cross edge. The chosen vertex in $A$ is isolated within $A$, so $|A|\ge3$.
 \end{itemize}
-In the second case the two missed vertices must cover an entire part of the complete multipartite graph on $U$. Otherwise, taking a common neighbour from every remaining part, together with the internal edge, gives a forbidden clique at that recursion level. All parts have size at least $|A|-1$ by balance. Hence $|A|=3$ and the covered part has size two. The missed vertices are distinct. These five vertices form a cycle $C_5$, joined to all remaining parts, which have sizes two or three. Related edge-extremal structure appears in Kang and Pikhurko~[4].
+In the second case the two missed vertices must cover an entire part of the complete multipartite graph on $U$. Every remaining part is nonempty because $T$ is balanced and $r\le n$. If no part were covered, each would supply a common neighbour of the endpoints. Together with the internal edge these would form a forbidden clique at that recursion level. All parts have size at least $|A|-1$ by balance. Hence $|A|=3$ and the covered part has size two. The missed vertices are distinct. These five vertices form a cycle $C_5$, joined to all remaining parts, which have sizes two or three. Related edge-extremal structure appears in Kang and Pikhurko~[4].
 
 \sh{Why this cycle cannot finish second}
 Let $U_*(G)$ sum the norms over \emph{all} triples and $\elloss(G)$ sum them over the disconnected ones. Thus $F=U_*-\elloss$. The function $U_*$ of the degree vector is symmetric and convex. Replacing two equal entries $a,a$ by $a-1,a+1$ cannot lower it, since the old vector is the midpoint of the two orders of the new entries.
@@ -224,7 +224,7 @@ For $B_p$, put $D=n-p$. Each disconnected triple lies inside one part, giving
 \lead{Unequal parts $p-1,p$ with two or more large parts.}Compare to $B_p$. Deleting an edge between two large parts instead spreads one pair $D,D$ of the degree vector of $E$. Hence $U_*(B_p)\ge U_*(E)$. Here $\lambda=D-1/3$ gives a lower bound of
 $(p-2)D+2(p-1)^2/3>0$ on $(\elloss(E)-\elloss(B_p))/\sqrt3$.
 
-\lead{Unequal parts $p,p+1$ with just one large part.}Compare to $B_p$ using two small parts. Then $D\ge2p+1$. Let $E'$ delete an edge between those small parts. Passing from $E'$ to $E$ spreads two entries $D-1,D-1$ into $D,D-2$. Apply the tangent bound $\sqrt{z'}-\sqrt z\le(z'-z)/(2\sqrt z)$ on every triple of $E'$, including disconnected triples. By symmetry the coefficients of the two squared-degree changes agree after summing, and their changes sum to two. Since every old degree is at least $D-1$,
+\lead{Unequal parts $p,p+1$ with just one large part.}Compare to $B_p$ using two small parts. Then $D\ge2p+1$. Let $E'$ delete an edge between those small parts. Passing from $E'$ to $E$ spreads two entries $D-1,D-1$ into $D,D-2$. Apply the tangent bound $\sqrt{z'}-\sqrt z\le(z'-z)/(2\sqrt z)$ on every triple of $E'$, including disconnected triples. Swapping the two affected vertices, both of degree $D-1$ in $E'$, permutes all triples and preserves each old weight $1/(2\sqrt z)$. Thus the two squared-degree changes have equal coefficients after summing. The changes sum to two. Since every old degree is at least $D-1$,
 \[
  U_*(E)-U_*(B_p)\le U_*(E)-U_*(E')\le\frac{\cn{n-1}2}{\sqrt3(D-1)} .
 \]
@@ -400,7 +400,7 @@ The difference is approximately $14.720424$.
 \sh{What the checks cover}
 The Lean 4.37.0 project proves both sharp constants and the equality statement of Theorem~2 for arbitrary finite vertex types. A \href{https://github.com/volodimier/triplet-sombor-runner-up/blob/main/paper/Direct-gap.md}{separate direct proof} explains how the verified argument avoids the classification. It bounds the loss in each possible final balancing step without comparing the two possible moves to one another.
 
-For Theorem~1, Lean checks the cases $n=3$ and $r=n$, existence of the selected pair for $r\ge3$, the changes in the two moments, the remainder bound in Section~7 and the integer sign test in Section~8. The general reduction to the listed shapes and the full comparison of their scores remain written arguments. Neither proof relies on extrapolation from finite tests.
+Lean proves Theorem~1 for graphs on $\{0,\ldots,n-1\}$, including uniqueness up to isomorphism and the exceptional tie. The formal proof uses a variance estimate in Sections~4--5 and a direct bound for dense candidates. The supplement \texttt{paper/Classification.md} explains these differences. Neither theorem relies on finite tests.
 
 The C++ check covers all $2\,131\,016$ labelled simple graphs on three through seven vertices. A separate search using degree bounds covers all 135 pairs $(n,r)$ through $n=17$. Direct radical bounds also confirm the choice of move in $1\,785$ cases with both sizes repeated ($4\le r\le17$, $1\le q\le17$).
 

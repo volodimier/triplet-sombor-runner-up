@@ -2,7 +2,7 @@
 version: v0.4
 
 project:
-  name: Sharp uniform gaps for the triplet Sombor index
+  name: Second place and sharp gaps for the triplet Sombor index
   description: >-
     Let T be the balanced complete r-partite graph on n vertices, where
     3 ≤ n and 2 ≤ r ≤ n. Consider all simple graphs G of order n without a
@@ -11,8 +11,15 @@ project:
     and take the square root. Sum these terms once per unordered triple.
     The loss relative to T is at least (2√3−√6)n(n−2)/3. Equality holds
     exactly when n = r = 3 and G is a path. For n ≥ 4 the loss is strictly
-    greater than 2√3 n(n−2)/9. Both coefficients are optimal. The formalization
-    also determines second place at order three and when r = n.
+    greater than 2√3 n(n−2)/9. Both coefficients are optimal.
+    For n = 3 and r = 2 the empty and single-edge graphs tie at zero.
+    The path is second when n = r = 3. For n ≥ 4 the runner-up is unique
+    up to isomorphism. Write n = rq+t with 0 ≤ t < r. For r = 2 its
+    part sizes are q−1 and q+t+1. For r ≥ 3 move a vertex between
+    two equal parts of T and rebuild the complete multipartite graph.
+    If only one size repeats, use that size. If both repeat, use q
+    except when r = 4 and q ≥ 2, r = 5 and q ≥ 3, or r = 6 and
+    q ≥ t+4. In these three cases use q+1.
   authors:
     - name: Volodymyr Osmuk
       github: volodimier
@@ -31,6 +38,17 @@ classification:
   msc2020: [05C35, 05C07, 05C09]
 
 sources:
+  - title: Second place for the triplet Sombor index
+    authors:
+      - name: Volodymyr Osmuk
+        github: volodimier
+        orcid: "0009-0000-4026-2249"
+    type: original-proof
+    relationship: other
+    location: "Theorem 1 of paper/Runner-up.pdf and paper/Classification.md"
+    note: >-
+      The AI-assisted proof classifies all runners-up and gives the
+      transition rule for the two possible moves. No priority is claimed.
   - title: A direct proof of the sharp triplet Sombor gap
     authors:
       - name: Volodymyr Osmuk
@@ -41,7 +59,7 @@ sources:
     location: "paper/Direct-gap.md and Theorem 2 of paper/Runner-up.pdf"
     note: >-
       The AI-assisted direct argument proves sharp uniform coefficients
-      without resolving the general runner-up classification in Lean.
+      independently of the runner-up classification.
       No publication priority is claimed.
   - title: A quantitative Turán theorem for the triplet Sombor index
     authors: [Volodymyr Osmuk]
@@ -78,8 +96,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Ten selected statements have complete proofs. The count excludes
-    the ten intentional specification placeholders in Challenge. The
+    Thirteen selected statements have complete proofs. The count excludes
+    the thirteen intentional specification placeholders in Challenge. The
     solution depends on Mathlib and the checked project modules.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -104,10 +122,11 @@ automation:
 fidelity:
   divergences: >-
     The two lower bounds apply to arbitrary finite vertex types. The
-    counterexamples and exact small-order and unrestricted cases use
-    labelled graphs on Fin n. The general formula for second place in
-    Theorem 1 of the working paper is outside this formalization.
-    Theorem 2 has a direct Lean proof independent of Theorem 1.
+    counterexamples and the runner-up classification use labelled
+    graphs on Fin n. Equality is characterized up to graph isomorphism.
+    Theorem 1 uses a variance bound in the one-edge case and a direct
+    comparison for dense graphs. Theorem 2 has a proof independent of
+    Theorem 1. The evaluation formula in Section 10 is illustrative.
 
 review:
   status: agent-reviewed
@@ -171,3 +190,18 @@ alignment:
       module: RunnerUp.Unrestricted
       status: proved
       note: The second-place graph satisfies the clique restriction and differs from the winner.
+    - source: "Theorem 1, all triangle-free nonwinners at order three"
+      lean: RunnerUp.three_two
+      module: RunnerUp.Three
+      status: proved
+      note: The nonwinners are exactly the graphs with at most one edge and score zero.
+    - source: "Theorem 1, r = 2 and n ≥ 4"
+      lean: RunnerUp.triangle_free_runner_up
+      module: RunnerUp.Bipartite
+      status: proved
+      note: The prescribed complete bipartite graph uniquely attains second place up to isomorphism.
+    - source: "Theorem 1, 3 ≤ r ≤ n and n ≥ 4"
+      lean: RunnerUp.multipartite_runner_up
+      module: RunnerUp.Classification
+      status: proved
+      note: The selected transfer loses one edge and uniquely attains second place up to isomorphism.

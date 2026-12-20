@@ -1,8 +1,8 @@
-# Sharp uniform gaps for the triplet Sombor index
+# Second place and sharp gaps for the triplet Sombor index
 
-[Paper](paper/Runner-up.pdf) · [Direct proof of the gap](paper/Direct-gap.md) · [Formal statements](Challenge.lean) · [Verification](Verification.md)
+[Paper](paper/Runner-up.pdf) · [Classification proof](paper/Classification.md) · [Direct proof of the gap](paper/Direct-gap.md) · [Formal statements](Challenge.lean) · [Verification](Verification.md)
 
-How close can a different graph come to the winner? **Both best possible uniform gap constants are proved in Lean 4.** The paper also proposes a general rule for second place. The formal proof of that rule is complete for graphs on three vertices and for the unrestricted case. The other cases remain in progress.
+Which graph finishes second, and how close can it get to the winner? **Lean 4 proves the full runner-up classification and both sharp uniform gap constants.** Every admissible order and clique limit has a unique runner-up up to isomorphism, except for one tie on three vertices.
 
 ## The gap theorem
 
@@ -25,27 +25,31 @@ These constants are uniform in $n$ and $r$. They measure the total loss, without
 
 For six vertices with four-cliques forbidden, the winning group sizes are $(2,2,2)$. Moving one vertex gives $(1,2,3)$. Join all vertices in different groups and none in the same group. The scores are approximately 138.5641 and 123.8436.
 
-Theorem 1 of the [working paper](paper/Runner-up.pdf) gives a proposed rule for all sizes, including cases with two possible moves. The [LaTeX source](paper/Runner-up.tex) and [direct proof supplement](paper/Direct-gap.md) describe the two arguments separately.
+Theorem 1 of the [working paper](paper/Runner-up.pdf) gives the rule. Write $n=rq+t$ with $0\le t<r$. The winner has $r-t$ parts of size $q$ and $t$ parts of size $q+1$.
 
-| Scope | Lean status |
+| Scope | Second place |
 | --- | --- |
-| $n=3$, $r=2$ | [Every nonwinner scores zero](RunnerUp/Three.lean). The empty and one-edge graphs tie. |
-| $n=r=3$ | The path is uniquely second up to isomorphism. |
-| $n=r\ge4$ | [The complete graph missing one edge](RunnerUp/Unrestricted.lean) is uniquely second up to isomorphism. |
-| $4\le n$, $2\le r<n$ | Written proof and finite tests. General second place and uniqueness still need formalization. |
+| $n=3$, $r=2$ | [The empty graph and the single-edge graph](RunnerUp/Three.lean) tie at zero. |
+| $n=r=3$ | The two-edge path is uniquely second up to isomorphism. |
+| $n\ge4$, $r=2$ | [The complete bipartite graph](RunnerUp/Bipartite.lean) with parts $q-1,q+t+1$. |
+| $n\ge4$, $3\le r\le n$ | [Replace two equal parts](RunnerUp/Classification.lean) of size $p$ by parts of size $p-1$ and $p+1$. Drop any empty class and put in every edge between different classes. |
 
-For the remaining classification, [the selected pair](RunnerUp/Parts.lean) and [its legal move](RunnerUp/Candidate.lean) are checked for $r\ge3$. The [moment changes](RunnerUp/Move.lean), [single-triple estimate](RunnerUp/Scalar.lean) and [polynomial sign tests](Choice.lean) are also checked. The formal argument still has to exclude every other shape and connect the sum of the estimates to the score comparison.
+If only one size repeats, use that size. If both repeat, use $p=q$ except when $r=4$ and $q\ge2$, $r=5$ and $q\ge3$, or $r=6$ and $q\ge t+4$. In these three cases use $p=q+1$. For $r=n$ the move simply deletes one edge from the complete graph.
+
+The [proof guide](paper/Classification.md) follows the Lean argument. It explains how every competitor is compared with a candidate, why the [choice between two moves](RunnerUp/Compare.lean) is strict, and where the formal proof uses different estimates from the [paper](paper/Runner-up.tex).
 
 ## What Comparator checks
 
-The [configuration](comparator.json) selects ten declarations in the `RunnerUp` namespace. The independent [specification](Challenge.lean) imports only Mathlib. Its ten placeholders are intentional. The [solution](Solution.lean) and its proof dependencies contain no placeholders.
+The [configuration](comparator.json) selects thirteen declarations in the `RunnerUp` namespace. The independent [specification](Challenge.lean) imports only Mathlib. Its thirteen placeholders are intentional. The [solution](Solution.lean) and its proof dependencies contain no placeholders.
 
 | Result | Lean declarations |
 | --- | --- |
 | Uniform bounds and equality | [`uniform_gap`, `strict_gap`](Solution.lean) |
 | Sharpness for all orders and the extremal example | [`larger_gap_fails`, `three_three_attained`](RunnerUp/Three.lean) |
 | Sharpness from order four | [`larger_four_fails`](RunnerUp/Witness.lean) |
-| Second place on three vertices | [`three_two_score`, `three_two_tie`, `three_three`](RunnerUp/Three.lean) |
+| Second place on three vertices | [`three_two`, `three_two_score`, `three_two_tie`, `three_three`](RunnerUp/Three.lean) |
+| Triangle-free second place from order four | [`triangle_free_runner_up`](RunnerUp/Bipartite.lean) |
+| Second place from three parts and order four | [`multipartite_runner_up`](RunnerUp/Classification.lean) |
 | Unrestricted second place | [`unrestricted`, `unrestricted_attained`](RunnerUp/Unrestricted.lean) |
 
 ## Reproduce the checks

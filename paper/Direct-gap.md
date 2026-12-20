@@ -111,6 +111,6 @@ For a direct check, subtract the upper bound for $M+3q^2m_0+V_q(C)$ from $(16q/3
 
 On [three vertices](../RunnerUp/Three.lean), the triangle scores $2\sqrt3$, the path $\sqrt6$, and all other graphs zero. The gaps for $r=2,3$ are $\sqrt6$ and $2\sqrt3-\sqrt6$. Dividing by three gives the claimed minimum, since $(2-\sqrt2)/3<2/9$.
 
-[`strict_gap` and `uniform_gap`](../Solution.lean) state the bounds for any finite type of vertex labels. The full runner-up classification and uniqueness in Theorem 1 remain to be formalized in Lean. In particular, proving the sharp gap leaves open in Lean which of two possible equal-size moves scores higher when both are available.
+[`strict_gap` and `uniform_gap`](../Solution.lean) state the bounds for any finite type of vertex labels. The [classification proof](Classification.md) separately determines which graph realizes the smallest loss and proves uniqueness except at the three-vertex tie.
 
 **AI disclosure.** Under Volodymyr Osmuk's direction, ChatGPT and Codex developed the direct argument, Lean proofs and this supplement. Claude's review of the earlier Turán project suggested the one-vertex pattern.

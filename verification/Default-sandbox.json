@@ -2,11 +2,7 @@
  "sandboxed": true,
  "report":
  {"resolve_dependencies":
-  {"output":
-   {"proc":
-    {"stdout": "",
-     "stderr": "bwrap: Can't create file /root: Read-only file system\n"}},
-   "judgement": "failure"},
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
   "kernel_reports":
   {"nanoda": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
    "lean4lean": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
@@ -29,7 +25,10 @@
     "RunnerUp.three_three",
     "RunnerUp.larger_four_fails",
     "RunnerUp.unrestricted",
-    "RunnerUp.unrestricted_attained"],
+    "RunnerUp.unrestricted_attained",
+    "RunnerUp.three_two",
+    "RunnerUp.triangle_free_runner_up",
+    "RunnerUp.multipartite_runner_up"],
    "solution_module": "Solution",
    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
    "definition_names": [],
@@ -39,5 +38,10 @@
   "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "build_solution": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
   "build_challenge":
-  {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+  {"output":
+   {"proc":
+    {"stdout": "",
+     "stderr":
+     "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n"}},
+   "judgement": "failure"}},
  "judgement": "failure"}
